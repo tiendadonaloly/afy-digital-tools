@@ -51,17 +51,22 @@ jobs:
 
       - name: Prepare persistent Android signing key
         env:
-          AFY_KEYSTORE_BASE64: ${{ secrets.AFY_KEYSTORE_BASE64 }}
-          AFY_KEYSTORE_PASSWORD: ${{ secrets.AFY_KEYSTORE_PASSWORD }}
-          AFY_KEY_ALIAS: ${{ secrets.AFY_KEY_ALIAS }}
-          AFY_KEY_PASSWORD: ${{ secrets.AFY_KEY_PASSWORD }}
+          AFY_SIGNING_BUNDLE_BASE64: ${{ secrets.AFY_SIGNING_BUNDLE_BASE64 }}
         run: |
-          test -n "$AFY_KEYSTORE_BASE64" || (echo "Missing GitHub secret: AFY_KEYSTORE_BASE64" && exit 1)
-          test -n "$AFY_KEYSTORE_PASSWORD" || (echo "Missing GitHub secret: AFY_KEYSTORE_PASSWORD" && exit 1)
-          test -n "$AFY_KEY_ALIAS" || (echo "Missing GitHub secret: AFY_KEY_ALIAS" && exit 1)
-          test -n "$AFY_KEY_PASSWORD" || (echo "Missing GitHub secret: AFY_KEY_PASSWORD" && exit 1)
-          printf '%s' "$AFY_KEYSTORE_BASE64" | base64 --decode > afy-digital-tools-release.jks
+          test -n "$AFY_SIGNING_BUNDLE_BASE64" || (echo "Missing GitHub secret: AFY_SIGNING_BUNDLE_BASE64" && exit 1)
+          printf '%s' "$AFY_SIGNING_BUNDLE_BASE64" | base64 --decode > signing-bundle.zip
+          unzip -oq signing-bundle.zip -d .
           test -s afy-digital-tools-release.jks
+          set -a
+          . ./signing.env
+          set +a
+          echo "::add-mask::$AFY_KEYSTORE_PASSWORD"
+          echo "::add-mask::$AFY_KEY_PASSWORD"
+          {
+            echo "AFY_KEYSTORE_PASSWORD=$AFY_KEYSTORE_PASSWORD"
+            echo "AFY_KEY_ALIAS=$AFY_KEY_ALIAS"
+            echo "AFY_KEY_PASSWORD=$AFY_KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
           cat >> android/app/build.gradle <<'GRADLE'
 
           // Stable signing key: keeps upgrades compatible across APK releases.
@@ -81,13 +86,10 @@ jobs:
               }
           }
           GRADLE
+          rm -f signing-bundle.zip signing.env
 
       - name: Build installable APK
         working-directory: android
-        env:
-          AFY_KEYSTORE_PASSWORD: ${{ secrets.AFY_KEYSTORE_PASSWORD }}
-          AFY_KEY_ALIAS: ${{ secrets.AFY_KEY_ALIAS }}
-          AFY_KEY_PASSWORD: ${{ secrets.AFY_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
