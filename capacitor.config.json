@@ -1,0 +1,11 @@
+{
+  "appId": "com.afy.digitaltools",
+  "appName": "AFY DIGITAL TOOLS",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
