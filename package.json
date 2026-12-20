@@ -1,0 +1,16 @@
+{
+  "name": "afy-digital-tools-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android packaging for AFY DIGITAL TOOLS",
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('www',{recursive:true})\" && cp index.html manifest.json service-worker.js www/ && cp -R icons www/icons"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
