@@ -49,8 +49,45 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Prepare persistent Android signing key
+        env:
+          AFY_KEYSTORE_BASE64: ${{ secrets.AFY_KEYSTORE_BASE64 }}
+          AFY_KEYSTORE_PASSWORD: ${{ secrets.AFY_KEYSTORE_PASSWORD }}
+          AFY_KEY_ALIAS: ${{ secrets.AFY_KEY_ALIAS }}
+          AFY_KEY_PASSWORD: ${{ secrets.AFY_KEY_PASSWORD }}
+        run: |
+          test -n "$AFY_KEYSTORE_BASE64" || (echo "Missing GitHub secret: AFY_KEYSTORE_BASE64" && exit 1)
+          test -n "$AFY_KEYSTORE_PASSWORD" || (echo "Missing GitHub secret: AFY_KEYSTORE_PASSWORD" && exit 1)
+          test -n "$AFY_KEY_ALIAS" || (echo "Missing GitHub secret: AFY_KEY_ALIAS" && exit 1)
+          test -n "$AFY_KEY_PASSWORD" || (echo "Missing GitHub secret: AFY_KEY_PASSWORD" && exit 1)
+          printf '%s' "$AFY_KEYSTORE_BASE64" | base64 --decode > afy-digital-tools-release.jks
+          test -s afy-digital-tools-release.jks
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          // Stable signing key: keeps upgrades compatible across APK releases.
+          android {
+              signingConfigs {
+                  stable {
+                      storeFile rootProject.file("../afy-digital-tools-release.jks")
+                      storePassword System.getenv("AFY_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("AFY_KEY_ALIAS")
+                      keyPassword System.getenv("AFY_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  debug {
+                      signingConfig signingConfigs.stable
+                  }
+              }
+          }
+          GRADLE
+
       - name: Build installable APK
         working-directory: android
+        env:
+          AFY_KEYSTORE_PASSWORD: ${{ secrets.AFY_KEYSTORE_PASSWORD }}
+          AFY_KEY_ALIAS: ${{ secrets.AFY_KEY_ALIAS }}
+          AFY_KEY_PASSWORD: ${{ secrets.AFY_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
