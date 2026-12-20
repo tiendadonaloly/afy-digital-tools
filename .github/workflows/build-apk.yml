@@ -71,6 +71,10 @@ jobs:
 
           // Stable signing key: keeps upgrades compatible across APK releases.
           android {
+              defaultConfig {
+                  versionCode System.getenv("GITHUB_RUN_NUMBER").toInteger()
+                  versionName "1.0." + System.getenv("GITHUB_RUN_NUMBER")
+              }
               signingConfigs {
                   stable {
                       storeFile rootProject.file("../afy-digital-tools-release.jks")
