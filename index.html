@@ -163,9 +163,9 @@ if(id==='calc'){
  const keys=[['AC','clear'],['⌫','del'],['%','percent'],['÷','op'],['7','num'],['8','num'],['9','num'],['×','op'],['4','num'],['5','num'],['6','num'],['−','op'],['1','num'],['2','num'],['3','num'],['+','op'],['±','sign'],['0','num'],['.','dot'],['=','equals']];
  panel(title,'<div class="calc-box"><div class="calc-label">AFY · CALCULADORA</div><div id="calcExpr" class="calc-expression">0</div><div id="calcValue" class="calc-value">0</div><div class="calc-keys">'+keys.map(([v,k])=>'<button type="button" class="calc-key '+(k==='op'?'calc-op ':'')+(k==='equals'?'calc-equals ':'')+(k==='clear'?'calc-clear ':'')+'" data-key="'+k+'" data-value="'+v+'">'+v+'</button>').join('')+'</div><button type="button" class="secondary calc-reset" id="calcReset">Reiniciar calculadora</button></div>');
  let expr='',fresh=false;
- const screen=()=>{$('#calcExpr').textContent=expr||'0';$('#calcValue').textContent=expr||'0'};
  const fmt=n=>{if(!Number.isFinite(n))return 'Error';return String(Number.parseFloat(n.toPrecision(12)))};
- const calculate=()=>{if(!expr)return 0;let x=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');if(!/^[0-9+*/().\-\s]+$/.test(x))throw Error('invalid');let v=Function('"use strict";return ('+x+')')();if(!Number.isFinite(v))throw Error('invalid');return v};
+ const calculate=(source=expr)=>{if(!source)return 0;let x=source.replace(/[+×÷−]$/,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');if(!x||!/[0-9)]$/.test(x))throw Error('incomplete');if(!/^[0-9+*/().\-\s]+$/.test(x))throw Error('invalid');let v=Function('"use strict";return ('+x+')')();if(!Number.isFinite(v))throw Error('invalid');return v};
+ const screen=()=>{$('#calcExpr').textContent=expr||'0';try{$('#calcValue').textContent=fmt(calculate())}catch{$('#calcValue').textContent='…'}};
  const append=v=>{if(fresh&&/[0-9.]/.test(v)){expr='';fresh=false}else if(fresh&&/[+−×÷%]/.test(v))fresh=false;
  if(v==='.') {const part=expr.split(/[+−×÷()]/).pop();if(part.includes('.'))return;if(!part)expr+='0'}
  if(/[+−×÷]/.test(v)){if(!expr&&v!=='−')return;if(/[+−×÷]$/.test(expr))expr=expr.slice(0,-1)}
