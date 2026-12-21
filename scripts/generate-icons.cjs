@@ -35,12 +35,12 @@ const sharp = require('sharp');
 
   const anydpi = path.join(res, 'mipmap-anydpi-v26');
   fs.mkdirSync(anydpi, { recursive: true });
-  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/afy_icon_background"/>\n    <foreground android:drawable="@drawable/afy_launcher_foreground"/>\n</adaptive-icon>\n';
+  const adaptive = `<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/afy_icon_background"/>\n    <foreground android:drawable="@drawable/afy_launcher_foreground"/>\n</adaptive-icon>\n`
   await fs.promises.writeFile(path.join(anydpi, 'ic_launcher.xml'), adaptive);
   await fs.promises.writeFile(path.join(anydpi, 'ic_launcher_round.xml'), adaptive);
   const values = path.join(res, 'values');
   fs.mkdirSync(values, { recursive: true });
-  await fs.promises.writeFile(path.join(values, 'afy_icon_colors.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="afy_icon_background">#080B09</color></resources>\n');
+  await fs.promises.writeFile(path.join(values, 'afy_icon_colors.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="afy_icon_background">#080B09</color></resources>\n`)
   console.log('AFY icons generated: Android launcher densities + adaptive icon + Play Store 512x512.');
 })().catch(err => { console.error(err); process.exit(1); });
 
