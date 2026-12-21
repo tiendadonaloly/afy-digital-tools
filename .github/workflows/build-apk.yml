@@ -2,21 +2,13 @@ name: Build AFY DIGITAL TOOLS APK
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'index.html'
-      - 'manifest.json'
-      - 'service-worker.js'
-      - 'icons/**'
-      - 'package.json'
-      - 'capacitor.config.json'
-      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
