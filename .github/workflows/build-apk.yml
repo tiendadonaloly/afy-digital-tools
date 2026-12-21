@@ -72,6 +72,9 @@ jobs:
           // Stable signing key: keeps upgrades compatible across APK releases.
           android {
               defaultConfig {
+                  // Keep Android's system-bar insets reserved for the WebView.
+                  // Target 34 avoids Android 15+ forced edge-to-edge layout for this sideloaded APK.
+                  targetSdkVersion 34
                   versionCode System.getenv("GITHUB_RUN_NUMBER").toInteger()
                   versionName "1.0." + System.getenv("GITHUB_RUN_NUMBER")
               }
