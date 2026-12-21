@@ -1,18 +1,1 @@
-{
-  "name": "AFY DIGITAL TOOLS",
-  "short_name": "AFY Tools",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#080b09",
-  "theme_color": "#080b09",
-  "description": "Herramientas prácticas en una sola aplicación.",
-  "icons": [
-    {
-      "src": "icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"AFY DIGITAL TOOLS","short_name":"AFY Tools","start_url":"./","scope":"./","display":"standalone","background_color":"#080b09","theme_color":"#080b09","description":"Herramientas prácticas en una sola aplicación.","icons":[{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
