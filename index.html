@@ -132,6 +132,15 @@ select.field{appearance:auto}
 .modal .result{line-height:1.55}.modal .biz-note,.modal .online-note{line-height:1.55}
 .modal button:focus-visible,.modal input:focus-visible,.modal textarea:focus-visible,.modal select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media(max-width:420px){.modal>.biz-panel,.modal>.pos-card{padding:12px;border-radius:14px}.modal .biz-summary,.modal .biz-kpis{gap:7px}.modal .biz-stat,.modal .biz-kpi{min-width:0}}
+
+/* Superficie uniforme para cada herramienta AFY */
+.tool-content{margin-top:10px;padding:15px;border:1px solid #2d4634;border-radius:18px;background:linear-gradient(145deg,#141f17,#0b110d 78%);box-shadow:inset 0 1px #ffffff08,0 12px 28px #0003}
+.tool-content .biz-panel,.tool-content .pos-card{background:linear-gradient(145deg,#19271d,#101712);border:1px solid #344d39;border-radius:15px;padding:14px;margin:10px 0}
+.tool-content .biz-panel h4,.tool-content .pos-card h4{margin-top:0;color:#e2f9e7}
+.tool-content>.field,.tool-content>textarea.field,.tool-content>select.field{margin-top:4px;margin-bottom:8px}
+.tool-content>.actions{margin-top:10px}
+.tool-content .result{margin-top:10px}
+@media(max-width:420px){.tool-content{padding:11px;border-radius:15px}.tool-content .biz-panel,.tool-content .pos-card{padding:11px}}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -166,7 +175,7 @@ if(category==='all'){$('#quickGrid').innerHTML='';['calc','notes','percent','qr'
 $('#heading').textContent=categories.find(c=>c[0]===category)?.[2]||'Herramientas';grid.innerHTML='';tools.filter(t=>t[4]===category).forEach(t=>grid.append(makeTile(t)))}
 $('#backHome').onclick=showHome;$('#search').oninput=()=>{if(!$('#search').value.trim()){showHome();return}render()};
 const input=(id,label,type='text',placeholder='')=>'<label>'+label+'</label><input class="field" id="'+id+'" type="'+type+'" '+(type==='date'&&placeholder.length===10&&placeholder[4]==='-'?'value="'+placeholder+'"':'placeholder="'+placeholder+'"')+'>';
-function panel(title,body){if(activeCleanup){activeCleanup();activeCleanup=null}work.classList.remove('hidden');work.innerHTML='<div class="modal"><div class="tool-brand"><div class="tool-brand-logo"><svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg"><path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/><path fill="#22c55e" d="M51 91 70 59h42L98 91z"/><path fill="#fff" d="M126 8h89l24 24h-91v17h-22zM126 49h22v42h-22z"/><path fill="#22c55e" d="M149 49h63l-15 17h-48z"/><path fill="#fff" d="M207 8h25l51 51v32h-22V68z"/><path fill="#22c55e" d="M267 8h27l-35 36-16-16z"/><text x="180" y="125" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="17" letter-spacing="5" text-anchor="middle">SOLUCIONES DIGITALES</text></svg></div><div><b>AFY DIGITAL TOOLS</b><small>DISEÑADO POR ARMANDO FLORES · AFY</small></div></div><div class="modal-head"><h3>'+title+'</h3><button class="close" id="closeWork">✕ Cerrar</button></div>'+body+'</div>';$('#closeWork').onclick=()=>{if(activeCleanup){activeCleanup();activeCleanup=null}work.classList.add('hidden')}}
+function panel(title,body){if(activeCleanup){activeCleanup();activeCleanup=null}work.classList.remove('hidden');work.innerHTML='<div class="modal"><div class="tool-brand"><div class="tool-brand-logo"><svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg"><path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/><path fill="#22c55e" d="M51 91 70 59h42L98 91z"/><path fill="#fff" d="M126 8h89l24 24h-91v17h-22zM126 49h22v42h-22z"/><path fill="#22c55e" d="M149 49h63l-15 17h-48z"/><path fill="#fff" d="M207 8h25l51 51v32h-22V68z"/><path fill="#22c55e" d="M267 8h27l-35 36-16-16z"/><text x="180" y="125" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="17" letter-spacing="5" text-anchor="middle">SOLUCIONES DIGITALES</text></svg></div><div><b>AFY DIGITAL TOOLS</b><small>DISEÑADO POR ARMANDO FLORES · AFY</small></div></div><div class="modal-head"><h3>'+title+'</h3><button class="close" id="closeWork">✕ Cerrar</button></div><div class="tool-content">'+body+'</div></div>';$('#closeWork').onclick=()=>{if(activeCleanup){activeCleanup();activeCleanup=null}work.classList.add('hidden')}}
 function out(v){const el=$('#result');if(el)el.textContent=String(v)}
 function openTool(id){let body='',title=tools.find(t=>t[0]===id)[2];
 if(id==='notes'){
