@@ -2,50 +2,44 @@ name: Build AFY DIGITAL TOOLS APK
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/generate-icons.cjs'
 
 permissions:
   contents: read
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-
       - name: Install dependencies
         run: npm install
-
       - name: Prepare web assets
         run: npm run build
-
       - name: Generate Android project
         run: |
           npx cap add android
           npx cap sync android
-
       - name: Generate official AFY icons
         run: |
           npm install --no-save sharp
           node scripts/generate-icons.cjs
-
       - name: Prepare persistent Android signing key
         env:
           AFY_SIGNING_BUNDLE_BASE64: ${{ secrets.AFY_SIGNING_BUNDLE_BASE64 }}
@@ -66,11 +60,8 @@ jobs:
           } >> "$GITHUB_ENV"
           cat >> android/app/build.gradle <<'GRADLE'
 
-          // Stable signing key: keeps upgrades compatible across APK releases.
           android {
               defaultConfig {
-                  // Keep Android's system-bar insets reserved for the WebView.
-                  // Target 34 avoids Android 15+ forced edge-to-edge layout for this sideloaded APK.
                   targetSdkVersion 34
                   versionCode System.getenv("GITHUB_RUN_NUMBER").toInteger()
                   versionName "1.0." + System.getenv("GITHUB_RUN_NUMBER")
@@ -91,13 +82,11 @@ jobs:
           }
           GRADLE
           rm -f signing-bundle.zip signing.env
-
       - name: Build installable APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
-
       - name: Publish APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -105,7 +94,6 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-
       - name: Publish Google Play icon
         uses: actions/upload-artifact@v4
         with:
