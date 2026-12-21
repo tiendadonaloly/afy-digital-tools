@@ -42,3 +42,5 @@ const sharp = require('sharp');
 })().catch(err => { console.error(err); process.exit(1); });
 
 // Re-run icon generation verification for the current Android build.
+
+// Rebuild trigger: verify launcher icon resource selection.
