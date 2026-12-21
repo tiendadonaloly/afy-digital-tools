@@ -49,3 +49,5 @@ const sharp = require('sharp');
 // Rebuild trigger: verify launcher icon resource selection.
 
 // Use a unique AFY foreground resource name to prevent Android selecting Capacitor's legacy robot vector.
+
+// Trigger the corrected AFY launcher icon build.
