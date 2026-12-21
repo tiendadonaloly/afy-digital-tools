@@ -43,6 +43,83 @@
 @media(max-width:420px){.biz-two{gap:0 7px}.biz-panel{padding:11px}.biz-row{padding:10px}.calendar-card{padding:12px}.calendar-weekdays,.calendar-days{gap:3px}.calendar-day{min-height:32px;border-radius:9px;font-size:12px}.calendar-toolbar{grid-template-columns:40px 1fr 40px;gap:6px}.calendar-toolbar button{height:40px}}
 @media print{body *{visibility:hidden!important}.print-sheet,.print-sheet *{visibility:visible!important}.print-sheet{position:absolute;left:0;top:0;width:100%;margin:0;border-radius:0}.no-print{display:none!important}}
 
+
+/* AFY V18 — acabado visual transversal revisado para los 42 módulos */
+:root{--surface:#111a14;--surface-raised:#18251c;--stroke:#304638;--accent-soft:#1d3825}
+button{ -webkit-tap-highlight-color:transparent }
+.modal{background:linear-gradient(155deg,#17251c 0%,#101812 52%,#0b110d 100%);border:1px solid #3b5942}
+.tool-brand{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(105deg,#14251a,#0c130e);border:1px solid #36523c;border-radius:16px;box-shadow:inset 0 1px #ffffff0b,0 8px 22px #0003}
+.tool-brand-logo{width:88px;height:48px;flex:0 0 88px;display:grid;place-items:center;background:#050806;border:1px solid #293d2f;border-radius:11px;overflow:hidden}
+.tool-brand-logo svg{width:100%;height:100%;display:block}
+.tool-brand b{display:block;font-size:13px;letter-spacing:1.1px;color:#f2fff4}
+.tool-brand small{display:block;margin-top:5px;font-size:9px;line-height:1.4;letter-spacing:1px;color:#9eb5a3}
+.modal-head{align-items:center}
+.modal-head h3{font-size:clamp(18px,4.5vw,23px);letter-spacing:.1px}
+.modal-head .close{flex:0 0 auto}
+.modal>p{color:#aab9ae;line-height:1.55}
+.modal h4{color:#eaf8ed;font-size:14px;letter-spacing:.2px}
+.modal .muted{color:#9eafa2;line-height:1.5}
+.modal label{display:block;margin:10px 0 5px;color:#c5d5c9;font-size:11px;font-weight:750;letter-spacing:.35px}
+.field{width:100%;min-height:44px;margin:4px 0 10px;padding:12px 13px;border-radius:12px;background:#0a120d;border:1px solid #344d3a;color:#f2fff4}
+textarea.field{min-height:104px;resize:vertical;line-height:1.5}
+select.field{appearance:auto}
+.field::placeholder{color:#718477}
+.field:focus-visible,button:focus-visible{outline:2px solid #80ef9a;outline-offset:2px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.actions button,.modal>button{min-height:42px}
+.primary,.secondary,.close{border-radius:12px;font-weight:750}
+.primary{background:linear-gradient(135deg,#a4f5b2,#68d985);color:#071109;box-shadow:0 6px 18px #65d98220}
+.secondary{background:linear-gradient(145deg,#26392c,#19251d);border:1px solid #405b47;color:#e8f4eb}
+.result{min-height:48px;line-height:1.55;overflow-wrap:anywhere}
+.result:empty{display:none}
+.modal hr{border:0;border-top:1px solid #304638;margin:16px 0}
+.modal table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #304638;border-radius:12px;background:#0d1510;font-size:12px}
+.modal th{background:#1b2b20;color:#bcebc5;font-size:10px;letter-spacing:.5px}
+.modal th,.modal td{padding:10px 8px;border-bottom:1px solid #26382c;text-align:left}
+.modal tr:last-child td{border-bottom:0}
+.modal input[type=checkbox]{accent-color:#80ef9a;width:18px;height:18px;vertical-align:middle}
+.modal input[type=number]{font-variant-numeric:tabular-nums}
+.modal ul,.modal ol{padding-left:22px;line-height:1.65;color:#d4e2d7}
+#saved{display:grid;gap:9px;margin-top:14px}
+#saved>p{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0;padding:12px 13px;border:1px solid #304638;border-radius:13px;background:linear-gradient(145deg,#17231b,#0d1510);color:#dce9df;line-height:1.5}
+#saved>p label{display:flex;align-items:center;gap:8px;margin:0;font-size:13px}
+#saved>p b{color:#effff2}
+#saved button{min-height:34px;padding:7px 10px;font-size:11px}
+#saved:empty:after{content:"Todavía no hay registros.";display:block;padding:18px;text-align:center;border:1px dashed #3a5140;border-radius:12px;color:#829588;font-size:12px}
+#result,#saved,#vlist,#appList,#posCart,#inventoryList{overflow-wrap:anywhere}
+.modal .biz-panel,.modal .pos-card,.modal .calendar-card,.modal .timer-card{box-shadow:0 10px 28px #0003,inset 0 1px #ffffff08}
+.biz-panel h4{display:flex;align-items:center;gap:8px}
+.biz-row,.biz-product,.pos-history{transition:border-color .15s,transform .15s}
+.biz-row:hover,.biz-product:hover,.pos-history:hover{border-color:#52765a}
+.biz-row .actions button,.biz-product .actions button{min-height:36px}
+.biz-summary,.biz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.biz-stat,.biz-kpi{box-shadow:inset 0 1px #ffffff08}
+.calendar-card{max-width:560px;margin:12px auto}
+.calendar-day{min-width:0;min-height:clamp(34px,9vw,54px);font-size:clamp(11px,3vw,14px)}
+.calendar-selected{box-shadow:inset 0 1px #ffffff0a}
+.timer-card{max-width:560px;margin:14px auto}
+.timer-orbit{max-width:250px}
+.timer-actions button{min-height:46px}
+.pos-card{box-shadow:inset 0 1px #ffffff0a,0 8px 20px #0003}
+.pos-cart-row{gap:12px}
+.print-sheet{box-shadow:0 12px 30px #0004}
+@media(max-width:520px){
+ .tool-brand{padding:10px;gap:9px}.tool-brand-logo{width:72px;height:42px;flex-basis:72px}
+ .tool-brand b{font-size:11px;letter-spacing:.7px}.tool-brand small{font-size:8px;letter-spacing:.6px}
+ .modal{padding:13px;border-radius:17px}.modal-head{padding-bottom:11px;margin-bottom:12px}
+ .modal-head h3{font-size:18px}.field{padding:11px 10px;min-height:43px}
+ .actions{gap:7px}.actions button{flex:1 1 auto;padding:10px 11px;font-size:12px}
+ .biz-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7px}
+ .biz-hero{padding:13px}.biz-kpi{padding:10px}
+ .calendar-card{padding:10px}.calendar-weekdays,.calendar-days{gap:3px}
+ .calendar-day{min-height:34px;border-radius:9px}
+}
+@media(max-width:350px){
+ .biz-two,.biz-summary,.biz-kpis{grid-template-columns:1fr}
+ .tool-brand-logo{width:62px;flex-basis:62px}
+ .modal-head .close{padding:7px 9px;font-size:11px}
+}
+
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
