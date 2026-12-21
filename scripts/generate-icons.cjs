@@ -12,8 +12,11 @@ const sharp = require('sharp');
 
   const res = path.join(root, 'android/app/src/main/res');
   // Capacitor ships a higher-priority vector foreground with the Android robot. Remove it so the AFY PNG is selected.
-  const legacyForeground = path.join(res, 'drawable-anydpi-v24', 'ic_launcher_foreground.xml');
-  await fs.promises.rm(legacyForeground, { force: true });
+  const legacyForegrounds = [
+    path.join(res, 'drawable-anydpi-v24', 'ic_launcher_foreground.xml'),
+    path.join(res, 'drawable', 'ic_launcher_foreground.xml')
+  ];
+  for (const legacy of legacyForegrounds) await fs.promises.rm(legacy, { force: true });
   const densities = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
   for (const [density, size] of Object.entries(densities)) {
     const dir = path.join(res, 'mipmap-' + density);
@@ -28,11 +31,11 @@ const sharp = require('sharp');
   const foreground = await sharp(master).resize(350, 350, { fit: 'contain' })
     .extend({ top: 81, bottom: 81, left: 81, right: 81, background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png().toBuffer();
-  await fs.promises.writeFile(path.join(drawable, 'ic_launcher_foreground.png'), foreground);
+  await fs.promises.writeFile(path.join(drawable, 'afy_launcher_foreground.png'), foreground);
 
   const anydpi = path.join(res, 'mipmap-anydpi-v26');
   fs.mkdirSync(anydpi, { recursive: true });
-  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/afy_icon_background"/>\n    <foreground android:drawable="@drawable/ic_launcher_foreground"/>\n</adaptive-icon>\n';
+  const adaptive = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/afy_icon_background"/>\n    <foreground android:drawable="@drawable/afy_launcher_foreground"/>\n</adaptive-icon>\n';
   await fs.promises.writeFile(path.join(anydpi, 'ic_launcher.xml'), adaptive);
   await fs.promises.writeFile(path.join(anydpi, 'ic_launcher_round.xml'), adaptive);
   const values = path.join(res, 'values');
@@ -44,3 +47,5 @@ const sharp = require('sharp');
 // Re-run icon generation verification for the current Android build.
 
 // Rebuild trigger: verify launcher icon resource selection.
+
+// Use a unique AFY foreground resource name to prevent Android selecting Capacitor's legacy robot vector.
