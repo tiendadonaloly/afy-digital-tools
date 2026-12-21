@@ -1,35 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101713"/><stop offset="1" stop-color="#020403"/></linearGradient>
- <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5ff28"/><stop offset=".52" stop-color="#79e600"/><stop offset="1" stop-color="#3d9d00"/></linearGradient>
- <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9ca7a2"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#baff35"/><stop offset=".35" stop-color="#48bd00"/><stop offset="1" stop-color="#145500"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#d5ff67"/><stop offset=".45" stop-color="#83ed12"/><stop offset="1" stop-color="#299500"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#d9e0dc"/><stop offset="1" stop-color="#78827e"/></linearGradient>
+ <radialGradient id="core"><stop stop-color="#164b16"/><stop offset=".72" stop-color="#07130a"/><stop offset="1" stop-color="#020403"/></radialGradient>
+ <pattern id="hex" width="32" height="28" patternUnits="userSpaceOnUse"><path d="M8 1h16l8 13-8 13H8L0 14z" fill="none" stroke="#718078" stroke-opacity=".16" stroke-width="2"/></pattern>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="drop" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<rect x="17" y="17" width="478" height="478" rx="100" fill="none" stroke="#75c900" stroke-width="5"/>
-<rect x="27" y="27" width="458" height="458" rx="91" fill="none" stroke="#1b3810" stroke-width="3"/>
-<path d="M95 250a161 161 0 0 1 270-112" fill="none" stroke="#70d900" stroke-width="31" stroke-linecap="round" opacity=".22" filter="url(#shadow)"/>
-<path d="M91 245a166 166 0 0 1 274-119" fill="none" stroke="url(#lime)" stroke-width="29" stroke-linecap="round"/>
-<path d="M113 262a144 144 0 0 0 286 0" fill="none" stroke="#4e9e00" stroke-width="8" opacity=".8"/>
-<g fill="none" stroke="#a5ef17" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
- <path d="M356 129h31v-24h25"/><circle cx="421" cy="105" r="7" fill="#a5ef17" stroke="none"/>
- <path d="M365 151h30v-15h25"/><circle cx="428" cy="136" r="7" fill="#a5ef17" stroke="none"/>
- <path d="M336 174h53"/><circle cx="401" cy="174" r="7" fill="#a5ef17" stroke="none"/>
+<rect width="512" height="512" rx="104" fill="#050806"/>
+<rect x="7" y="7" width="498" height="498" rx="98" fill="url(#frame)"/>
+<rect x="17" y="17" width="478" height="478" rx="88" fill="#090d0b" stroke="#b5f83b" stroke-width="3"/>
+<rect x="27" y="27" width="458" height="458" rx="80" fill="url(#hex)" stroke="#35413a" stroke-width="3"/>
+<circle cx="256" cy="246" r="205" fill="#050806" stroke="#3c760e" stroke-width="15"/>
+<circle cx="256" cy="246" r="188" fill="none" stroke="url(#green)" stroke-width="8"/>
+<circle cx="256" cy="190" r="116" fill="url(#core)" stroke="#294d21" stroke-width="9"/>
+<g stroke="#91ed20" stroke-width="4" fill="none" opacity=".8" stroke-linecap="round">
+ <path d="M202 169v-42h-15v-22m39 60v-62m23 62v-79m23 79v-53h17v-25m-102 91v-18h-17v-18m124 36v-21h17v-20"/>
+ <circle cx="187" cy="103" r="5" fill="#91ed20"/><circle cx="226" cy="107" r="5" fill="#91ed20"/><circle cx="249" cy="88" r="5" fill="#91ed20"/><circle cx="307" cy="102" r="5" fill="#91ed20"/>
 </g>
-<g transform="translate(350 67) rotate(34)">
- <path d="M16 5c-17 10-19 31-5 44l-35 47 15 15 47-36c14 13 34 10 43-7L55 52 42 65 26 49 39 36Z" fill="url(#silver)" stroke="#101713" stroke-width="5" stroke-linejoin="round"/>
+<g transform="translate(256 185)" filter="url(#drop)">
+ <g fill="url(#steel)" stroke="#202a24" stroke-width="4">
+  <rect x="-14" y="-116" width="28" height="38" rx="5"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(30)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(60)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(90)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(120)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(150)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(180)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(210)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(240)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(270)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(300)"/>
+  <rect x="-14" y="-116" width="28" height="38" rx="5" transform="rotate(330)"/>
+ </g>
+ <circle r="91" fill="#090e0b" stroke="#718078" stroke-width="8"/>
+ <circle r="77" fill="none" stroke="#72d90b" stroke-width="6"/>
 </g>
-<text x="256" y="291" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="139" font-weight="900" letter-spacing="-13" fill="#050805" stroke="#050805" stroke-width="14" paint-order="stroke">AFY</text>
-<text x="256" y="291" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="139" font-weight="900" letter-spacing="-13" fill="url(#lime)">AFY</text>
-<path d="M142 321h228" stroke="#e9f4e8" stroke-width="3" opacity=".8"/>
-<text x="256" y="367" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="800" letter-spacing="8" fill="url(#silver)">DIGITAL</text>
-<text x="256" y="405" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="900" letter-spacing="8" fill="#8fe900">TOOLS</text>
-<g fill="none" stroke="#91e900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
- <rect x="104" y="428" width="29" height="31" rx="4"/><path d="M111 437h15m-15 8h15m-15 8h4m7 0h4"/>
- <rect x="160" y="428" width="29" height="31" rx="4"/><path d="M160 438h29m8-3h4m-23-12v9"/>
- <circle cx="235" cy="443" r="15"/><path d="M235 433v20m-7-15h11m-11 10h11"/>
- <path d="M287 454v-18h12v18m-6-27v9m-10 18h20"/>
- <rect x="331" y="428" width="27" height="31" rx="4"/><path d="M338 437h13m-13 7h13m-13 7h9"/>
- <path d="M386 435h17v17h-17zM390 439h3v3h-3zm7 0h3v3h-3zm-7 7h3v3h-3zm7 0h3v3h-3z"/>
+<g filter="url(#drop)" font-family="Arial,Helvetica,sans-serif" font-weight="900" text-anchor="middle">
+ <text x="256" y="299" font-size="139" letter-spacing="-13" fill="#020402" stroke="#020402" stroke-width="12" paint-order="stroke">AFY</text>
+ <text x="256" y="293" font-size="139" letter-spacing="-13" fill="url(#green)">AFY</text>
 </g>
+<path d="M104 322h304" stroke="#91ed20" stroke-width="3" opacity=".8"/>
+<text x="256" y="365" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="35" font-weight="800" letter-spacing="7" fill="url(#steel)">DIGITAL</text>
+<text x="256" y="403" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="35" font-weight="900" letter-spacing="7" fill="#8fea18">TOOLS</text>
+<path d="M105 418h302" stroke="#8fea18" stroke-width="2" opacity=".85"/>
+<g fill="none" stroke="url(#steel)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="95" y="432" width="35" height="43" rx="5"/><path d="M103 441h19m-19 9h19m-19 9h5m8 0h6"/>
+ <path d="M153 437h24l12 12v26h-36zM177 437v13h12m-27 7h17m-17 8h17"/>
+ <path d="M231 441a13 13 0 0 0 16 17l22 17 8-8-17-23a13 13 0 0 0-17-16l8 9-9 9z" stroke="#8fea18"/>
+ <path d="M292 474v-22h10v22m8-31v31m-24 0h33"/>
+ <rect x="352" y="432" width="35" height="43" rx="5"/><path d="M360 442h19m-19 9h19m-19 9h19"/>
+</g>
+<g fill="#8fea18"><circle cx="145" cy="424" r="4"/><circle cx="205" cy="424" r="4"/><circle cx="256" cy="424" r="4"/><circle cx="310" cy="424" r="4"/><circle cx="399" cy="424" r="4"/></g>
 </svg>
