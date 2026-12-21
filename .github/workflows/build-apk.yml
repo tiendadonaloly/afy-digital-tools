@@ -41,6 +41,11 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Generate official AFY icons
+        run: |
+          npm install --no-save sharp
+          node scripts/generate-icons.cjs
+
       - name: Prepare persistent Android signing key
         env:
           AFY_SIGNING_BUNDLE_BASE64: ${{ secrets.AFY_SIGNING_BUNDLE_BASE64 }}
@@ -98,5 +103,13 @@ jobs:
         with:
           name: AFY-DIGITAL-TOOLS-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish Google Play icon
+        uses: actions/upload-artifact@v4
+        with:
+          name: AFY-DIGITAL-TOOLS-PLAY-ICON
+          path: play-store/icon-512.png
           if-no-files-found: error
           retention-days: 30
