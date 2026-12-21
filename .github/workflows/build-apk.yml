@@ -2,6 +2,9 @@ name: Build AFY DIGITAL TOOLS APK
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/generate-icons.cjs'
 
 permissions:
   contents: read
