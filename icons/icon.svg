@@ -1,14 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<title>AFY — logotipo original</title>
-<defs><radialGradient id="glow"><stop stop-color="#00c853" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
-<rect width="512" height="512" rx="96" fill="#050706"/>
-<circle cx="256" cy="250" r="220" fill="url(#glow)"/>
-<rect x="14" y="14" width="484" height="484" rx="88" fill="none" stroke="#008f43" stroke-width="5"/>
-<!-- AFY mark: geometric A, connected white F/Y strokes, green accents -->
-<path d="M66 310 168 120 270 310h-63l-39-72-40 72z" fill="#00a94f"/>
-<path d="M121 267 168 180 214 267h-28l-18-34-19 34z" fill="#050706"/>
-<path d="M246 120h143l49 49v141h-57V192l-24-24H246z" fill="#f4f7f5"/>
-<path d="M246 205h118l-31 45H246z" fill="#00a94f"/>
-<path d="M389 120h63l-76 78-42-42z" fill="#00a94f"/>
-<path d="M246 120h143l49 49v141h-57V192l-24-24H246z" fill="none" stroke="#d9e3dd" stroke-width="2" opacity=".35"/>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101713"/><stop offset="1" stop-color="#020403"/></linearGradient>
+ <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5ff28"/><stop offset=".52" stop-color="#79e600"/><stop offset="1" stop-color="#3d9d00"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9ca7a2"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect x="17" y="17" width="478" height="478" rx="100" fill="none" stroke="#75c900" stroke-width="5"/>
+<rect x="27" y="27" width="458" height="458" rx="91" fill="none" stroke="#1b3810" stroke-width="3"/>
+<path d="M95 250a161 161 0 0 1 270-112" fill="none" stroke="#70d900" stroke-width="31" stroke-linecap="round" opacity=".22" filter="url(#shadow)"/>
+<path d="M91 245a166 166 0 0 1 274-119" fill="none" stroke="url(#lime)" stroke-width="29" stroke-linecap="round"/>
+<path d="M113 262a144 144 0 0 0 286 0" fill="none" stroke="#4e9e00" stroke-width="8" opacity=".8"/>
+<g fill="none" stroke="#a5ef17" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M356 129h31v-24h25"/><circle cx="421" cy="105" r="7" fill="#a5ef17" stroke="none"/>
+ <path d="M365 151h30v-15h25"/><circle cx="428" cy="136" r="7" fill="#a5ef17" stroke="none"/>
+ <path d="M336 174h53"/><circle cx="401" cy="174" r="7" fill="#a5ef17" stroke="none"/>
+</g>
+<g transform="translate(350 67) rotate(34)">
+ <path d="M16 5c-17 10-19 31-5 44l-35 47 15 15 47-36c14 13 34 10 43-7L55 52 42 65 26 49 39 36Z" fill="url(#silver)" stroke="#101713" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<text x="256" y="291" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="139" font-weight="900" letter-spacing="-13" fill="#050805" stroke="#050805" stroke-width="14" paint-order="stroke">AFY</text>
+<text x="256" y="291" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="139" font-weight="900" letter-spacing="-13" fill="url(#lime)">AFY</text>
+<path d="M142 321h228" stroke="#e9f4e8" stroke-width="3" opacity=".8"/>
+<text x="256" y="367" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="800" letter-spacing="8" fill="url(#silver)">DIGITAL</text>
+<text x="256" y="405" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="900" letter-spacing="8" fill="#8fe900">TOOLS</text>
+<g fill="none" stroke="#91e900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="104" y="428" width="29" height="31" rx="4"/><path d="M111 437h15m-15 8h15m-15 8h4m7 0h4"/>
+ <rect x="160" y="428" width="29" height="31" rx="4"/><path d="M160 438h29m8-3h4m-23-12v9"/>
+ <circle cx="235" cy="443" r="15"/><path d="M235 433v20m-7-15h11m-11 10h11"/>
+ <path d="M287 454v-18h12v18m-6-27v9m-10 18h20"/>
+ <rect x="331" y="428" width="27" height="31" rx="4"/><path d="M338 437h13m-13 7h13m-13 7h9"/>
+ <path d="M386 435h17v17h-17zM390 439h3v3h-3zm7 0h3v3h-3zm-7 7h3v3h-3zm7 0h3v3h-3z"/>
+</g>
 </svg>
