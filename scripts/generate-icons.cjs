@@ -37,3 +37,5 @@ const sharp = require('sharp');
   await fs.promises.writeFile(path.join(values, 'afy_icon_colors.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="afy_icon_background">#080B09</color></resources>\n');
   console.log('AFY icons generated: Android launcher densities + adaptive icon + Play Store 512x512.');
 })().catch(err => { console.error(err); process.exit(1); });
+
+// Re-run icon generation verification for the current Android build.
