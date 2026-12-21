@@ -11,6 +11,9 @@ const sharp = require('sharp');
   await fs.promises.writeFile(path.join(playDir, 'icon-512.png'), master);
 
   const res = path.join(root, 'android/app/src/main/res');
+  // Capacitor ships a higher-priority vector foreground with the Android robot. Remove it so the AFY PNG is selected.
+  const legacyForeground = path.join(res, 'drawable-anydpi-v24', 'ic_launcher_foreground.xml');
+  await fs.promises.rm(legacyForeground, { force: true });
   const densities = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
   for (const [density, size] of Object.entries(densities)) {
     const dir = path.join(res, 'mipmap-' + density);
