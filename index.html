@@ -181,7 +181,39 @@ if(id==='calc'){
  $('#calcReset').onclick=()=>{expr='';fresh=false;screen()};
  screen();return
 }
-if(id==='percent'){panel(title,input('n','Cantidad','number')+input('p','Porcentaje','number')+'<div class="actions"><button class="primary" id="go">Calcular porcentaje</button><button class="secondary" id="discount">Restar descuento</button></div><div class="result" id="result"></div>');$('#go').onclick=()=>out((+$('#n').value*+$('#p').value/100).toFixed(2));$('#discount').onclick=()=>out((+$('#n').value*(1-$('#p').value/100)).toFixed(2));return}
+if(id==='percent'){
+ panel(title,
+ '<div style="background:linear-gradient(135deg,#10251a,#0b1110);border:1px solid #245c3b;border-radius:18px;padding:17px;margin:4px 0 16px">'+
+ '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:25px">％</span><b style="font-size:16px">Calculadora inteligente de porcentajes</b></div>'+
+ '<p class="muted" style="margin:0">Calcula porcentajes, descuentos e incrementos al instante.</p></div>'+
+ '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
+ '<div><label for="n">Cantidad</label><input class="field" id="n" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej.: 1000"></div>'+
+ '<div><label for="p">Porcentaje (%)</label><input class="field" id="p" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej.: 20"></div></div>'+
+ '<div style="margin:12px 0 16px"><small class="muted">Porcentajes rápidos</small><div class="actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+
+ '<button class="secondary" data-p="5">5 %</button><button class="secondary" data-p="10">10 %</button><button class="secondary" data-p="15">15 %</button><button class="secondary" data-p="20">20 %</button><button class="secondary" data-p="25">25 %</button><button class="secondary" data-p="50">50 %</button></div></div>'+
+ '<div style="border:1px solid var(--line,#303b35);border-radius:16px;padding:14px;background:rgba(255,255,255,.025)">'+
+ '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Resultado del cálculo</b><span class="muted" style="font-size:12px">ACTUALIZACIÓN EN VIVO</span></div>'+
+ '<div id="pctMain" style="font-size:clamp(28px,8vw,38px);font-weight:800;color:#35d477;margin:10px 0 3px;overflow-wrap:anywhere">—</div>'+
+ '<div id="pctExplain" class="muted" style="font-size:13px">Introduce una cantidad y un porcentaje.</div></div>'+
+ '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px">'+
+ '<div style="background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);border-radius:14px;padding:12px"><small class="muted">Valor del porcentaje</small><div id="pctValue" style="font-size:20px;font-weight:750;margin-top:5px">—</div></div>'+
+ '<div style="background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);border-radius:14px;padding:12px"><small class="muted">Total con descuento</small><div id="pctDiscount" style="font-size:20px;font-weight:750;margin-top:5px">—</div></div>'+
+ '<div style="background:rgba(255,255,255,.035);border:1px solid var(--line,#303b35);border-radius:14px;padding:12px"><small class="muted">Total con aumento</small><div id="pctIncrease" style="font-size:20px;font-weight:750;margin-top:5px">—</div></div>'+
+ '<div style="background:rgba(255,255,255,.035);border:1px solid var(--line,#303b35);border-radius:14px;padding:12px"><small class="muted">Descuento aplicado</small><div id="pctSaved" style="font-size:20px;font-weight:750;margin-top:5px">—</div></div></div>'+
+ '<div class="actions" style="margin-top:14px"><button class="secondary" id="clearPct">Limpiar</button></div>'+
+ '<p class="muted" style="font-size:12px;margin-top:12px">Los cálculos se realizan en tu dispositivo. No se envían cantidades a ningún servidor.</p>');
+ const fmt=v=>new Intl.NumberFormat('es',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+ const update=()=>{const n=Number($('#n').value),p=Number($('#p').value),valid=$('#n').value.trim()!==''&&$('#p').value.trim()!==''&&Number.isFinite(n)&&Number.isFinite(p)&&n>=0&&p>=0;
+  if(!valid){$('#pctMain').textContent='—';$('#pctExplain').textContent='Introduce una cantidad y un porcentaje válidos.';['pctValue','pctDiscount','pctIncrease','pctSaved'].forEach(id=>$('#'+id).textContent='—');return}
+  const v=n*p/100,d=n-v,inc=n+v;
+  $('#pctMain').textContent=fmt(v);$('#pctExplain').textContent=fmt(p)+' % de '+fmt(n)+' = '+fmt(v);
+  $('#pctValue').textContent=fmt(v);$('#pctDiscount').textContent=fmt(d);$('#pctIncrease').textContent=fmt(inc);$('#pctSaved').textContent=fmt(v);
+ };
+ $('#n').addEventListener('input',update);$('#p').addEventListener('input',update);
+ work.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('#p').value=b.dataset.p;update()});
+ $('#clearPct').onclick=()=>{$('#n').value='';$('#p').value='';update()};
+ return
+}
 if(id==='age'){
  const today=new Date(),todayText=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
  panel(title,'<p class="muted">Introduce tu fecha de nacimiento para ver tu edad detallada y cuándo será tu próximo cumpleaños.</p>'+input('date','Fecha de nacimiento','date')+'<button class="primary" id="go">Calcular mi edad</button><div class="result" id="result">Aquí aparecerán tus resultados.</div>');
