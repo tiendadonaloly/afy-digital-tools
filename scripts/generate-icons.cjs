@@ -51,3 +51,5 @@ const sharp = require('sharp');
 // Use a unique AFY foreground resource name to prevent Android selecting Capacitor's legacy robot vector.
 
 // Trigger the corrected AFY launcher icon build.
+
+// Rebuild with corrected AFY adaptive icon XML.
