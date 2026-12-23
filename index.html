@@ -431,7 +431,7 @@ if(id==='qr'){
  return
 }
 if(id==='weather'){
- const weatherBody='<div class="weather-shell"><div class="weather-form"><div class="weather-field">'+input('place','Ciudad o localidad (opcional)','text','Ej.: La Habana, Cuba')+'</div><button class="primary weather-button" id="go">Consultar clima</button></div><div class="weather-city-picker" id="cityPicker" hidden><label for="cityChoice">Selecciona la localidad correcta</label><select id="cityChoice" class="field"></select></div><div class="weather-result" id="result"><div class="weather-empty"><span class="weather-empty-icon">🌤️</span><b>Consulta el tiempo actual</b><span>Escribe una ciudad o deja el campo vacío para usar la ubicación del dispositivo.</span></div></div><p class="online-note weather-note">Datos actuales y pronóstico de Open-Meteo. Se necesita Internet; la ubicación solo se solicita si no escribes una ciudad.</p></div>';
+ const weatherBody='<div class="weather-shell"><div class="weather-form"><div class="weather-field">'+input('place','Ciudad, municipio o localidad','text','Ej.: Cojímar, Cuba; Santiago de Cuba; Madrid')+'</div><button class="primary weather-button" id="go">Consultar clima</button></div><div class="weather-city-picker" id="cityPicker" hidden><label for="cityChoice">Selecciona la localidad correcta</label><select id="cityChoice" class="field"></select></div><div class="weather-result" id="result"><div class="weather-empty"><span class="weather-empty-icon">🌤️</span><b>Consulta el tiempo actual</b><span>Escribe una ciudad o deja el campo vacío para usar la ubicación del dispositivo.</span></div></div><p class="online-note weather-note">Datos actuales y pronóstico de Open-Meteo. Se necesita Internet; la ubicación solo se solicita si no escribes una ciudad.</p></div>';
  panel(title,weatherBody);
  const go=$('#go'),result=$('#result'),cityPicker=$('#cityPicker'),cityChoice=$('#cityChoice'),placeInput=$('#place'),escapeHtml=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  let cityMatches=[],lastSearch='';
@@ -443,7 +443,7 @@ if(id==='weather'){
   let place=placeInput.value.trim(),lat,lon,name=place;
   if(place){
    if(lastSearch!==place||!cityMatches.length){
-    const gr=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=10&language=es&format=json').then(r=>{if(!r.ok)throw new Error('No se pudo buscar esa localidad.');return r.json()});
+    const gr=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=20&language=es&format=json').then(r=>{if(!r.ok)throw new Error('No se pudo buscar esa localidad.');return r.json()});
     if(!gr.results?.length)throw new Error('No se encontró esa ciudad. Prueba con el nombre y el país.');
     cityMatches=gr.results.slice().sort((a,b)=>{
      const aq=(a.name||'').toLocaleLowerCase(),bq=(b.name||'').toLocaleLowerCase(),q=place.toLocaleLowerCase();
