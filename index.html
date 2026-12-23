@@ -179,7 +179,7 @@ select.field{appearance:auto}
 .weather-card-head h4{margin:6px 0 3px;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.weather-updated{font-size:11px;color:#9eafa2}
 .weather-condition-icon{font-size:38px;line-height:1}
 .weather-main{display:flex;align-items:center;gap:13px;padding:18px 0 20px}.weather-main strong{font-size:clamp(48px,13vw,68px);line-height:1;color:#b6f2c1;letter-spacing:-3px}.weather-main span{font-size:15px;color:#e5f3e8}
-.weather-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.weather-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.weather-city-picker{margin:10px 0}.weather-city-picker label{display:block;color:#a9b9ad;font-size:12px;margin-bottom:6px}.weather-city-picker select{width:100%;background:#101b14;color:#eff8f0;border:1px solid #45634b;border-radius:11px;padding:12px}.weather-outlook{margin-top:12px;padding:13px;background:#0b140eaa;border:1px solid #35513a;border-radius:12px}.weather-outlook h5{margin:0 0 10px;color:#b6f2c1;font-size:13px}.weather-outlook-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.weather-outlook-item{font-size:12px;color:#a9b9ad}.weather-outlook-item b{display:block;color:#f0f8f1;font-size:14px;margin-top:4px}
 .weather-detail{min-width:0;padding:11px 9px;background:#0b140eaa;border:1px solid #35513a;border-radius:12px}
 .weather-detail span{display:block;color:#a9b9ad;font-size:10px;line-height:1.4}.weather-detail b{display:block;margin-top:7px;color:#f0f8f1;font-size:13px;overflow-wrap:anywhere}
 .weather-error,.currency-error{display:grid;gap:6px;padding:15px;background:#241714;border:1px solid #754236;border-radius:14px;color:#ffd9ce}.weather-error span,.currency-error span{font-size:12px;line-height:1.5;color:#e8c4b9}
@@ -431,17 +431,56 @@ if(id==='qr'){
  return
 }
 if(id==='weather'){
- const weatherBody='<div class="weather-shell"><div class="weather-form"><div class="weather-field">'+input('place','Ciudad o localidad (opcional)','text','Ej.: La Habana')+'</div><button class="primary weather-button" id="go">Consultar clima</button></div><div class="weather-result" id="result"><div class="weather-empty"><span class="weather-empty-icon">🌤️</span><b>Consulta el tiempo actual</b><span>Escribe una ciudad o deja el campo vacío para usar la ubicación del dispositivo.</span></div></div><p class="online-note weather-note">Datos actuales de Open-Meteo. Se necesita Internet; la ubicación solo se solicita si no escribes una ciudad.</p></div>';
+ const weatherBody='<div class="weather-shell"><div class="weather-form"><div class="weather-field">'+input('place','Ciudad o localidad (opcional)','text','Ej.: La Habana, Cuba')+'</div><button class="primary weather-button" id="go">Consultar clima</button></div><div class="weather-city-picker" id="cityPicker" hidden><label for="cityChoice">Selecciona la localidad correcta</label><select id="cityChoice" class="field"></select></div><div class="weather-result" id="result"><div class="weather-empty"><span class="weather-empty-icon">🌤️</span><b>Consulta el tiempo actual</b><span>Escribe una ciudad o deja el campo vacío para usar la ubicación del dispositivo.</span></div></div><p class="online-note weather-note">Datos actuales y pronóstico de Open-Meteo. Se necesita Internet; la ubicación solo se solicita si no escribes una ciudad.</p></div>';
  panel(title,weatherBody);
- const go=$('#go'),result=$('#result'),escapeHtml=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const go=$('#go'),result=$('#result'),cityPicker=$('#cityPicker'),cityChoice=$('#cityChoice'),placeInput=$('#place'),escapeHtml=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ let cityMatches=[],lastSearch='';
+ placeInput.addEventListener('input',()=>{cityMatches=[];lastSearch='';cityPicker.hidden=true});
  const describeCode=code=>{const map={0:['☀️','Despejado'],1:['🌤️','Mayormente despejado'],2:['⛅','Parcialmente nublado'],3:['☁️','Nublado'],45:['🌫️','Niebla'],48:['🌫️','Niebla con escarcha'],51:['🌦️','Llovizna ligera'],53:['🌦️','Llovizna moderada'],55:['🌧️','Llovizna intensa'],56:['🌧️','Llovizna helada'],57:['🌧️','Llovizna helada intensa'],61:['🌦️','Lluvia ligera'],63:['🌧️','Lluvia moderada'],65:['🌧️','Lluvia intensa'],66:['🌧️','Lluvia helada'],67:['🌧️','Lluvia helada intensa'],71:['🌨️','Nieve ligera'],73:['🌨️','Nieve moderada'],75:['❄️','Nieve intensa'],77:['🌨️','Granizo pequeño'],80:['🌦️','Chubascos ligeros'],81:['🌧️','Chubascos moderados'],82:['⛈️','Chubascos fuertes'],85:['🌨️','Chubascos de nieve'],86:['❄️','Chubascos de nieve intensos'],95:['⛈️','Tormenta'],96:['⛈️','Tormenta con granizo'],99:['⛈️','Tormenta fuerte con granizo']};return map[Number(code)]||['🌡️','Condición no disponible']};
+ const num=v=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?null:Number(v);
+ const fmt=(v,d=0)=>num(v)===null?'—':new Intl.NumberFormat('es',{maximumFractionDigits:d}).format(num(v));
  go.onclick=async()=>{go.disabled=true;go.textContent='Consultando…';result.innerHTML='<div class="weather-loading">Buscando información meteorológica…</div>';try{
-  let place=$('#place').value.trim(),lat,lon,name=place;
-  if(place){const gr=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=1&language=es&format=json').then(r=>{if(!r.ok)throw new Error('No se pudo buscar esa localidad.');return r.json()});if(!gr.results?.length)throw new Error('No se encontró esa ciudad. Prueba con otro nombre.');lat=gr.results[0].latitude;lon=gr.results[0].longitude;name=[gr.results[0].name,gr.results[0].admin1,gr.results[0].country].filter(Boolean).join(', ')}
-  else{const p=await new Promise((ok,no)=>navigator.geolocation?.getCurrentPosition(ok,no,{timeout:12000})||no(new Error('La ubicación no está disponible en este dispositivo.')));lat=p.coords.latitude;lon=p.coords.longitude;name='Tu ubicación'}
-  const w=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code,is_day&timezone=auto').then(r=>{if(!r.ok)throw new Error('El servicio meteorológico no respondió correctamente.');return r.json()});
-  const c=w.current;if(!c)throw new Error('El servicio no devolvió datos actuales.');const [icon,description]=describeCode(c.weather_code),num=v=>Number.isFinite(Number(v))?Number(v):null,fmt=(v,d=0)=>num(v)===null?'—':new Intl.NumberFormat('es',{maximumFractionDigits:d}).format(num(v)),time=c.time?new Date(c.time).toLocaleString('es',{dateStyle:'medium',timeStyle:'short'}):'Actualizado recientemente';
-  result.innerHTML='<div class="weather-card"><div class="weather-card-head"><div><span class="weather-kicker">CLIMA ACTUAL</span><h4>'+escapeHtml(name)+'</h4><span class="weather-updated">'+escapeHtml(time)+'</span></div><span class="weather-condition-icon">'+icon+'</span></div><div class="weather-main"><strong>'+fmt(c.temperature_2m,1)+'°</strong><span>'+description+'</span></div><div class="weather-details"><div class="weather-detail"><span>🌡️ Sensación</span><b>'+fmt(c.apparent_temperature,1)+' °C</b></div><div class="weather-detail"><span>💧 Humedad</span><b>'+fmt(c.relative_humidity_2m)+'%</b></div><div class="weather-detail"><span>💨 Viento</span><b>'+fmt(c.wind_speed_10m,1)+' km/h</b></div></div></div>';
+  let place=placeInput.value.trim(),lat,lon,name=place;
+  if(place){
+   if(lastSearch!==place||!cityMatches.length){
+    const gr=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=10&language=es&format=json').then(r=>{if(!r.ok)throw new Error('No se pudo buscar esa localidad.');return r.json()});
+    if(!gr.results?.length)throw new Error('No se encontró esa ciudad. Prueba con el nombre y el país.');
+    cityMatches=gr.results.slice().sort((a,b)=>{
+     const aq=(a.name||'').toLocaleLowerCase(),bq=(b.name||'').toLocaleLowerCase(),q=place.toLocaleLowerCase();
+     const ac=(a.country_code==='CU'?0:1),bc=(b.country_code==='CU'?0:1);
+     const cubaQuery=/^(la\\s+)?habana$|^havana$/i.test(q);return (cubaQuery?ac-bc:0)||(aq===q?0:1)-(bq===q?0:1)||ac-bc||(b.population||0)-(a.population||0);
+    });lastSearch=place;
+    cityChoice.innerHTML=cityMatches.map((x,i)=>'<option value="'+i+'">'+escapeHtml([x.name,x.admin1,x.country].filter(Boolean).join(', '))+'</option>').join('');
+    cityPicker.hidden=cityMatches.length<2;
+   }
+   const chosen=cityMatches[Math.max(0,Number(cityChoice.value)||0)]||cityMatches[0];
+   lat=chosen.latitude;lon=chosen.longitude;name=[chosen.name,chosen.admin1,chosen.country].filter(Boolean).join(', ');
+  }else{
+   const p=await new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('La ubicación no está disponible en este dispositivo.'));navigator.geolocation.getCurrentPosition(ok,no,{timeout:12000,enableHighAccuracy:false})});
+   lat=p.coords.latitude;lon=p.coords.longitude;name='Tu ubicación actual';
+  }
+  const params='temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day,uv_index,visibility';
+  const w=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current='+params+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&forecast_days=1&timezone=auto').then(r=>{if(!r.ok)throw new Error('El servicio meteorológico no respondió correctamente.');return r.json()});
+  const c=w.current,d=w.daily;if(!c)throw new Error('El servicio no devolvió datos actuales.');
+  const [icon,description]=describeCode(c.weather_code),time=c.time?new Date(c.time).toLocaleString('es',{dateStyle:'medium',timeStyle:'short'}):'Actualizado recientemente';
+  const stat=(emoji,label,value)=>'<div class="weather-detail"><span>'+emoji+' '+label+'</span><b>'+value+'</b></div>';
+  const outlook=(label,value)=>'<div class="weather-outlook-item">'+label+'<b>'+value+'</b></div>';
+  const stats=[
+   stat('🌡️','Sensación térmica',fmt(c.apparent_temperature,1)+' °C'),
+   stat('💧','Humedad relativa',fmt(c.relative_humidity_2m)+'%'),
+   stat('💨','Viento',fmt(c.wind_speed_10m,1)+' km/h'),
+   stat('🧭','Dirección del viento',num(c.wind_direction_10m)===null?'—':fmt(c.wind_direction_10m)+'°'),
+   stat('🌬️','Ráfagas',fmt(c.wind_gusts_10m,1)+' km/h'),
+   stat('☁️','Nubosidad',fmt(c.cloud_cover)+'%'),
+   stat('🌧️','Precipitación',fmt(c.precipitation,1)+' mm'),
+   stat('🌦️','Lluvia',fmt(c.rain,1)+' mm'),
+   stat('🌫️','Visibilidad',num(c.visibility)===null?'—':fmt(c.visibility/1000,1)+' km'),
+   stat('🧭','Presión atmosférica',fmt(c.pressure_msl,0)+' hPa'),
+   stat('🏔️','Presión en superficie',fmt(c.surface_pressure,0)+' hPa'),
+   stat('☀️','Índice UV actual',fmt(c.uv_index,1))
+  ].join('');
+  const daily='<div class="weather-outlook"><h5>☀️ Resumen del día</h5><div class="weather-outlook-grid">'+outlook('Temperatura máxima',fmt(d?.temperature_2m_max?.[0],1)+' °C')+outlook('Temperatura mínima',fmt(d?.temperature_2m_min?.[0],1)+' °C')+outlook('Probabilidad de lluvia',fmt(d?.precipitation_probability_max?.[0])+'%')+outlook('Índice UV máximo',fmt(d?.uv_index_max?.[0],1))+outlook('Amanecer',d?.sunrise?.[0]?new Date(d.sunrise[0]).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—')+outlook('Atardecer',d?.sunset?.[0]?new Date(d.sunset[0]).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'—')+'</div></div>';
+  result.innerHTML='<div class="weather-card"><div class="weather-card-head"><div><span class="weather-kicker">CLIMA ACTUAL</span><h4>'+escapeHtml(name)+'</h4><span class="weather-updated">'+escapeHtml(time)+'</span></div><span class="weather-condition-icon">'+icon+'</span></div><div class="weather-main"><strong>'+fmt(c.temperature_2m,1)+'°</strong><span>'+description+'</span></div><div class="weather-details">'+stats+'</div>'+daily+'</div>';
  }catch(e){result.innerHTML='<div class="weather-error"><b>No se pudo consultar el clima</b><span>'+escapeHtml(e.message||'Comprueba la conexión e inténtalo de nuevo.')+'</span></div>'}finally{go.disabled=false;go.textContent='Consultar clima'}};
  return
 }
