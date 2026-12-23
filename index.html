@@ -448,7 +448,7 @@ if(id==='weather'){
     cityMatches=gr.results.slice().sort((a,b)=>{
      const aq=(a.name||'').toLocaleLowerCase(),bq=(b.name||'').toLocaleLowerCase(),q=place.toLocaleLowerCase();
      const ac=(a.country_code==='CU'?0:1),bc=(b.country_code==='CU'?0:1);
-     return (aq===q?0:1)-(bq===q?0:1)||ac-bc||(b.population||0)-(a.population||0);
+     const cubaQuery=/^(la\\s+)?habana$|^havana$/i.test(q);return (cubaQuery?ac-bc:0)||(aq===q?0:1)-(bq===q?0:1)||ac-bc||(b.population||0)-(a.population||0);
     });lastSearch=place;
     cityChoice.innerHTML=cityMatches.map((x,i)=>'<option value="'+i+'">'+escapeHtml([x.name,x.admin1,x.country].filter(Boolean).join(', '))+'</option>').join('');
     cityPicker.hidden=cityMatches.length<2;
