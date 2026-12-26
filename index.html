@@ -342,11 +342,17 @@ if(id==='count'){panel(title,'<textarea class="field" id="txt" rows="5" placehol
 if(id==='password'){panel(title,input('len','Longitud (8–64)','number','16')+'<button class="primary" id="go">Generar clave</button><div class="result" id="result"></div><button class="secondary" id="copy">Copiar</button>');$('#go').onclick=()=>{let n=Math.max(8,Math.min(64,+$('#len').value||16)),chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';let a=new Uint32Array(n);crypto.getRandomValues(a);out(Array.from(a,x=>chars[x%chars.length]).join(''))};$('#copy').onclick=()=>navigator.clipboard?.writeText($('#result').textContent);return}
 if(id==='units'){
  const groups={
-  length:{label:'Longitud',units:{mm:'Milímetros (mm)',cm:'Centímetros (cm)',m:'Metros (m)',km:'Kilómetros (km)'},factor:{mm:.001,cm:.01,m:1,km:1000}},
-  mass:{label:'Peso / masa',units:{mg:'Miligramos (mg)',g:'Gramos (g)',kg:'Kilogramos (kg)',lb:'Libras (lb)'},factor:{mg:.000001,g:.001,kg:1,lb:.45359237}},
-  volume:{label:'Capacidad',units:{ml:'Mililitros (ml)',l:'Litros (L)'},factor:{ml:.001,l:1}},
+  length:{label:'Distancia',units:{mm:'Milímetros (mm)',cm:'Centímetros (cm)',m:'Metros (m)',km:'Kilómetros (km)'},factor:{mm:.001,cm:.01,m:1,km:1000}},
+  mass:{label:'Masa',units:{mg:'Miligramos (mg)',g:'Gramos (g)',kg:'Kilogramos (kg)',lb:'Libras (lb)'},factor:{mg:.000001,g:.001,kg:1,lb:.45359237}},
+  volume:{label:'Capacidad / volumen',units:{ml:'Mililitros (ml)',l:'Litros (L)',m3:'Metros cúbicos (m³)'},factor:{ml:.000001,l:.001,m3:1}},
+  area:{label:'Superficie / área',units:{cm2:'Centímetros cuadrados (cm²)',m2:'Metros cuadrados (m²)',ha:'Hectáreas (ha)',km2:'Kilómetros cuadrados (km²)'},factor:{cm2:.0001,m2:1,ha:10000,km2:1000000}},
+  time:{label:'Tiempo',units:{s:'Segundos (s)',min:'Minutos (min)',h:'Horas (h)',day:'Días (d)'},factor:{s:1,min:60,h:3600,day:86400}},
+  speed:{label:'Velocidad',units:{ms:'Metros por segundo (m/s)',kmh:'Kilómetros por hora (km/h)',mph:'Millas por hora (mph)'},factor:{ms:1,kmh:1/3.6,mph:.44704}},
+  current:{label:'Corriente eléctrica',units:{uA:'Microamperios (µA)',mA:'Miliamperios (mA)',A:'Amperios (A)',kA:'Kiloamperios (kA)'},factor:{uA:.000001,mA:.001,A:1,kA:1000}},
+  energy:{label:'Energía',units:{J:'Julios (J)',kJ:'Kilojulios (kJ)',Wh:'Vatios-hora (Wh)',kWh:'Kilovatios-hora (kWh)'},factor:{J:1,kJ:1000,Wh:3600,kWh:3600000}},
+  power:{label:'Potencia eléctrica',units:{W:'Vatios (W)',kW:'Kilovatios (kW)',MW:'Megavatios (MW)'},factor:{W:1,kW:1000,MW:1000000}},
   temperature:{label:'Temperatura',units:{c:'Celsius (°C)',f:'Fahrenheit (°F)'},factor:null}
- };
+ };;
  panel(title,'<p class="muted">Convierte medidas habituales de longitud, peso, capacidad y temperatura.</p><label class="field-label" for="unitCategory">Tipo de conversión</label><select class="field" id="unitCategory">'+Object.entries(groups).map(([k,g])=>'<option value="'+k+'">'+g.label+'</option>').join('')+'</select>'+input('num','Cantidad','number','Ej.: 2.5')+'<div class="biz-fields"><label>De<select class="field" id="unitFrom"></select></label><label>A<select class="field" id="unitTo"></select></label></div><button class="primary" id="go">Convertir</button><div class="result" id="result">El resultado aparecerá aquí.</div>');
  const fillUnits=()=>{const g=groups[$('#unitCategory').value],entries=Object.entries(g.units);$('#unitFrom').innerHTML=entries.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');$('#unitTo').innerHTML=entries.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');$('#unitTo').selectedIndex=entries.length>1?1:0;$('#result').textContent='El resultado aparecerá aquí.'};
  $('#unitCategory').onchange=fillUnits;
