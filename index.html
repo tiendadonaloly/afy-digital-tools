@@ -247,6 +247,26 @@ select.field{appearance:auto}
  body.labels-print-mode .label-barcode{height:10mm!important}
  @page{margin:8mm;size:A4}
 }
+
+/* AFY Labels — imágenes opcionales sin códigos de barras */
+.labels-file{padding:9px!important;font-size:11px}
+.labels-image-preview{min-height:90px;border:1px dashed #526c58;border-radius:12px;background:#0b130e;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;color:#9bb2a0}
+.labels-image-preview>span{font-size:24px}.labels-image-preview small{font-size:10px}
+.labels-image-preview img{max-width:100%;max-height:105px;object-fit:contain;border-radius:8px}
+.labels-remove-image{width:100%;margin-top:7px;min-height:38px}.labels-remove-image:disabled{opacity:.4}
+.label-image-wrap{height:54px;display:flex;justify-content:center;align-items:center;margin:5px auto 7px;max-width:100%;overflow:hidden}
+.label-custom-image{display:block;max-width:100%;max-height:52px;object-fit:contain}
+.label-image-logo .label-custom-image{max-width:78%;max-height:48px}
+.label-image-product .label-custom-image{max-height:65px}
+.label-image-promo .label-custom-image{max-height:48px}
+.label-image-custom .label-custom-image{max-height:55px}
+.label-tag{width:auto!important;min-width:25px;padding:0 6px;font-size:9px!important;letter-spacing:.5px}
+@media print{
+ body.labels-print-mode .labels-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5mm!important}
+ body.labels-print-mode .product-label{min-height:38mm!important}
+ body.labels-print-mode .label-image-wrap{height:13mm!important;margin:1mm auto 2mm!important}
+ body.labels-print-mode .label-custom-image{max-height:12mm!important}
+}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -736,30 +756,36 @@ if(id==='reports'){
  $('#repCsv').onclick=()=>{let rows=[['Indicador','Importe'],['Ventas',saleTotal],['Ganancia bruta estimada',profit],['Gastos',expenseTotal],['Compras',purchaseTotal],['Cuentas por cobrar',due],['Productos',inv.length]],csv=rows.map(r=>r.join(';')).join('\r\n'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='informe-afy.csv';a.click();URL.revokeObjectURL(url)};return
 }
 if(id==='labels'){
- let items=readArray('afyInventory');
- panel(title,'<div class="labels-layout"><section class="labels-controls"><div class="labels-section-title"><span>01</span><div><h4>Información del producto</h4><small>Elige un producto o introduce sus datos.</small></div></div><label>Producto del inventario (opcional)</label><select class="field" id="labProduct"></select><p class="labels-help">Si no tienes productos guardados, puedes escribirlo manualmente.</p>'+input('labManualName','Nombre del producto','text','Ej.: Perritos')+input('labManualCode','Código (opcional)','text','Ej.: PER001')+'<div class="labels-divider"></div><div class="labels-section-title"><span>02</span><div><h4>Configuración de etiquetas</h4><small>Define cuántas copias necesitas y su precio.</small></div></div><div class="labels-fields"><div><label for="labQty">Cantidad de etiquetas</label><input class="field" id="labQty" type="number" min="1" max="60" step="1" value="1"><small class="labels-help">Máximo 60 por impresión.</small></div><div><label for="labSize">Precio mostrado (CUP)</label><input class="field" id="labSize" type="number" min="0" step="0.01" placeholder="0"></div></div><div class="labels-info" id="labInfo"><span>ⓘ</span><div><b>Vista previa</b><small>Completa los datos y pulsa «Preparar etiquetas».</small></div></div><div class="labels-actions"><button class="primary" id="labPreview">✦ Preparar etiquetas</button><button class="secondary" id="labPrint" disabled>▣ Imprimir etiquetas</button></div><p class="labels-help labels-privacy">La vista previa se genera en este dispositivo. El código de barras necesita conexión.</p></section><section class="labels-preview-panel"><div class="labels-preview-head"><div><h4>Vista previa</h4><small>Así quedarán tus etiquetas al imprimir.</small></div><span class="labels-count" id="labCount">0 etiquetas</span></div><div id="labOutput"><div class="labels-empty"><span>▧</span><b>Tus etiquetas aparecerán aquí</b><small>Introduce el nombre, la cantidad y el precio para comenzar.</small></div></div><div class="labels-tip">✧ <span><b>Consejo</b> Imprime en papel adhesivo o cartulina para un mejor acabado.</span></div></section></div>');
+ let items=readArray('afyInventory'),labelImage='',labelImageType='logo';
+ panel(title,'<div class="labels-layout"><section class="labels-controls"><div class="labels-section-title"><span>01</span><div><h4>Información del producto</h4><small>Elige un producto o introduce sus datos.</small></div></div><label>Producto del inventario (opcional)</label><select class="field" id="labProduct"></select><p class="labels-help">También puedes escribir el nombre manualmente.</p>'+input('labManualName','Nombre del producto','text','Ej.: Perritos')+'<div class="labels-divider"></div><div class="labels-section-title"><span>02</span><div><h4>Imagen para la etiqueta</h4><small>Añade un detalle visual de tu tienda o producto.</small></div></div><label for="labImageType">Tipo de imagen</label><select class="field" id="labImageType"><option value="logo">Logotipo de la tienda</option><option value="product">Foto del producto</option><option value="promo">Oferta o promoción</option><option value="custom">Otra imagen</option></select><label for="labImageFile">Seleccionar imagen</label><input class="field labels-file" id="labImageFile" type="file" accept="image/*"><div class="labels-image-preview" id="labImagePreview"><span>▧</span><small>La imagen es opcional</small></div><button class="secondary labels-remove-image" id="labRemoveImage" type="button" disabled>Quitar imagen</button><div class="labels-divider"></div><div class="labels-section-title"><span>03</span><div><h4>Configuración de etiquetas</h4><small>Define cuántas copias necesitas y su precio.</small></div></div><div class="labels-fields"><div><label for="labQty">Cantidad de etiquetas</label><input class="field" id="labQty" type="number" min="1" max="60" step="1" value="1"><small class="labels-help">Máximo 60 por impresión.</small></div><div><label for="labSize">Precio mostrado (CUP)</label><input class="field" id="labSize" type="number" min="0" step="0.01" placeholder="0"></div></div><div class="labels-info" id="labInfo"><span>ⓘ</span><div><b>Vista previa</b><small>Completa los datos y pulsa «Preparar etiquetas».</small></div></div><div class="labels-actions"><button class="primary" id="labPreview">✦ Preparar etiquetas</button><button class="secondary" id="labPrint" disabled>▣ Imprimir etiquetas</button></div><p class="labels-help labels-privacy">Las imágenes se procesan en este dispositivo y no se envían a ningún servidor.</p></section><section class="labels-preview-panel"><div class="labels-preview-head"><div><h4>Vista previa</h4><small>Así quedarán tus etiquetas al imprimir.</small></div><span class="labels-count" id="labCount">0 etiquetas</span></div><div id="labOutput"><div class="labels-empty"><span>▧</span><b>Tus etiquetas aparecerán aquí</b><small>Introduce los datos y pulsa «Preparar etiquetas».</small></div></div><div class="labels-tip">✧ <span><b>Consejo</b> Imprime en papel adhesivo o cartulina para un mejor acabado.</span></div></section></div>');
  const modal=work.querySelector('.modal');if(modal)modal.classList.add('labels-modal');
  $('#labProduct').innerHTML=items.length?'<option value="">Seleccionar producto…</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join(''):'<option value="">Sin productos guardados</option>';
  const updateInfo=(count)=>{$('#labCount').textContent=count+' etiqueta'+(count===1?'':'s');$('#labInfo').innerHTML='<span>ⓘ</span><div><b>Se generarán '+count+' etiqueta'+(count===1?'':'s')+'</b><small>Tamaño orientativo: 6 × 4 cm · '+count+' copia'+(count===1?'':'s')+'</small></div>'};
+ const invalidate=()=>{$('#labPrint').disabled=true;$('#labCount').textContent='Vista pendiente'};
+ $('#labImageType').onchange=()=>{labelImageType=$('#labImageType').value;invalidate()};
+ $('#labImageFile').onchange=()=>{const file=$('#labImageFile').files[0];if(!file){labelImage='';$('#labImagePreview').innerHTML='<span>▧</span><small>La imagen es opcional</small>';$('#labRemoveImage').disabled=true;invalidate();return}
+  if(!file.type.startsWith('image/'))return alert('Selecciona un archivo de imagen.');
+  if(file.size>2*1024*1024){$('#labImageFile').value='';return alert('La imagen debe pesar 2 MB o menos.')}
+  const reader=new FileReader();reader.onload=()=>{labelImage=String(reader.result||'');$('#labImagePreview').innerHTML='<img alt="Vista previa de imagen" src="'+labelImage+'"><small>'+esc($('#labImageType').selectedOptions[0].textContent)+'</small>';$('#labRemoveImage').disabled=false;invalidate()};reader.onerror=()=>alert('No se pudo leer la imagen.');reader.readAsDataURL(file)
+ };
+ $('#labRemoveImage').onclick=()=>{labelImage='';$('#labImageFile').value='';$('#labImagePreview').innerHTML='<span>▧</span><small>La imagen es opcional</small>';$('#labRemoveImage').disabled=true;invalidate()};
  const preview=()=>{
-  const selected=items.find(x=>String(x.id)===$('#labProduct').value),manual=$('#labManualName').value.trim(),code=$('#labManualCode').value.trim();
-  const p=selected?{...selected}:manual?{name:manual,id:code||manual,code,price:0}:null;
+  const selected=items.find(x=>String(x.id)===$('#labProduct').value),manual=$('#labManualName').value.trim(),p=selected?{...selected}:manual?{name:manual,price:0}:null;
   const rawQty=Number($('#labQty').value),n=Math.floor(rawQty),priceRaw=$('#labSize').value.trim();
   if(!p)return alert('Selecciona un producto o escribe su nombre.');
-  if(!Number.isFinite(rawQty)||n<1||n>60){return alert('La cantidad debe estar entre 1 y 60 etiquetas.');}
-  if(manual)p.name=manual;if(code)p.code=code;
+  if(!Number.isFinite(rawQty)||n<1||n>60)return alert('La cantidad debe estar entre 1 y 60 etiquetas.');
+  if(manual)p.name=manual;
   const price=priceRaw!==''?Number(priceRaw):(Number(p.price)||0);
   if(!Number.isFinite(price)||price<0)return alert('Introduce un precio válido.');
   const formatted=new Intl.NumberFormat('es-CU',{maximumFractionDigits:2}).format(price);
-  const barcode=p.code?'<img class="label-barcode" alt="Código de barras '+esc(p.code)+'" src="https://quickchart.io/barcode?text='+encodeURIComponent(p.code)+'&type=code128&width=360&height=90&margin=2">':'<div class="label-no-code">Código no especificado</div>';
-  const cards=Array.from({length:n},(_,i)=>'<article class="product-label"><div class="label-top"><span class="label-tag">◆</span><span class="label-index">'+(i+1)+' / '+n+'</span></div><h3>'+esc(p.name)+'</h3><div class="label-rule">◆</div><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong>'+barcode+'<div class="label-bottom">'+(p.code?'REF. '+esc(p.code):'AFY · ETIQUETA DE PRODUCTO')+'</div></article>').join('');
-  $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';
-  updateInfo(n);$('#labPrint').disabled=false;
+  const imageMarkup=labelImage?'<div class="label-image-wrap label-image-'+labelImageType+'"><img class="label-custom-image" alt="'+esc($('#labImageType').selectedOptions[0].textContent)+'" src="'+labelImage+'"></div>':'';
+  const cards=Array.from({length:n},(_,i)=>'<article class="product-label"><div class="label-top"><span class="label-tag">AFY</span><span class="label-index">'+(i+1)+' / '+n+'</span></div>'+imageMarkup+'<h3>'+esc(p.name)+'</h3><div class="label-rule"></div><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong><div class="label-bottom">AFY · ETIQUETA DE PRODUCTO</div></article>').join('');
+  $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';updateInfo(n);$('#labPrint').disabled=false;
  };
  $('#labPreview').onclick=preview;
- $('#labProduct').onchange=()=>{const p=items.find(x=>String(x.id)===$('#labProduct').value);if(p){$('#labManualName').value=p.name||'';$('#labManualCode').value=p.code||'';$('#labSize').value=p.price??''}};
- ['labManualName','labManualCode','labQty','labSize'].forEach(id=>$('#'+id).addEventListener('input',()=>{$('#labPrint').disabled=true;$('#labCount').textContent='Vista pendiente'}));
- $('#labPrint').onclick=async()=>{const sheet=$('#printLabels');if(!sheet)return alert('Primero prepara las etiquetas.');const imgs=[...sheet.querySelectorAll('img')];await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=img.onerror=resolve;setTimeout(resolve,8000)})));document.body.classList.add('labels-print-mode');window.addEventListener('afterprint',()=>document.body.classList.remove('labels-print-mode'),{once:true});window.print()};
+ $('#labProduct').onchange=()=>{const p=items.find(x=>String(x.id)===$('#labProduct').value);if(p){$('#labManualName').value=p.name||'';$('#labSize').value=p.price??'';invalidate()}};
+ ['labManualName','labQty','labSize'].forEach(id=>$('#'+id).addEventListener('input',invalidate));
+ $('#labPrint').onclick=()=>{const sheet=$('#printLabels');if(!sheet)return alert('Primero prepara las etiquetas.');document.body.classList.add('labels-print-mode');window.addEventListener('afterprint',()=>document.body.classList.remove('labels-print-mode'),{once:true});window.print()};
  return
 }
 if(id==='receipts'){
