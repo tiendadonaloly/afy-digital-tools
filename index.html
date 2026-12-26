@@ -461,6 +461,32 @@ select.field{appearance:auto}
  body.labels-print-mode .product-label .label-price-caption{grid-column:2!important;grid-row:2!important;padding:0 3mm!important}
  body.labels-print-mode .product-label .label-price{grid-column:2!important;grid-row:3!important;font-size:22px!important;padding:0 3mm 2mm!important}
 }
+
+/* Ajuste final del logotipo: completo, sin recortes y con más espacio */
+.product-label{grid-template-columns:46% minmax(0,1fr)!important}
+.product-label .label-image-wrap{
+ grid-column:1!important;grid-row:1/4!important;
+ padding:5px!important;box-sizing:border-box!important;
+ background:#fbf2df!important;
+ overflow:hidden!important;
+}
+.product-label .label-custom-image{
+ width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ transform:none!important;
+}
+.product-label .label-image-logo .label-custom-image{object-fit:contain!important;transform:none!important}
+@media(max-width:390px){.product-label{grid-template-columns:46% minmax(0,1fr)!important}}
+@media print{
+ body.labels-print-mode .product-label{grid-template-columns:46% minmax(0,1fr)!important}
+ body.labels-print-mode .product-label .label-image-wrap{padding:2mm!important;box-sizing:border-box!important;background:#fbf2df!important}
+ body.labels-print-mode .product-label .label-custom-image{
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;transform:none!important
+ }
+}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
