@@ -306,6 +306,35 @@ select.field{appearance:auto}
  body.labels-print-mode .product-label .label-custom-image{max-height:100%!important}
  body.labels-print-mode .product-label .label-price{font-size:20px!important}
 }
+
+/* Etiqueta centrada en la marca del comercio y el producto */
+.product-label{
+ grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;
+ grid-template-rows:18px minmax(0,1fr) auto auto!important;
+ column-gap:12px!important;
+ row-gap:4px!important;
+ padding:9px 12px!important;
+}
+.product-label .label-top{grid-column:1/-1!important;grid-row:1!important;justify-content:flex-end!important}
+.product-label .label-image-wrap{grid-column:1!important;grid-row:2/5!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+.product-label .label-custom-image{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;transform:scale(1.28)}
+.product-label .label-image-logo .label-custom-image{transform:scale(1.48)}
+.product-label h3{grid-column:2!important;grid-row:2!important;align-self:end!important;font-size:clamp(16px,2.4vw,23px)!important;line-height:1.12!important;text-align:left!important}
+.product-label .label-price-caption{grid-column:2!important;grid-row:3!important;align-self:end!important;font-size:10px!important;letter-spacing:1.3px!important}
+.product-label .label-price{grid-column:2!important;grid-row:4!important;align-self:start!important;margin:0!important;font-size:clamp(23px,3.6vw,36px)!important;line-height:1.05!important;text-align:left!important}
+.product-label .label-bottom,.product-label .label-tag,.product-label .label-rule{display:none!important}
+@media(max-width:390px){
+ .product-label{grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;column-gap:8px!important;padding:7px!important}
+ .product-label h3{font-size:15px!important}
+ .product-label .label-price{font-size:22px!important}
+}
+@media print{
+ body.labels-print-mode .product-label{grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;grid-template-rows:18px minmax(0,1fr) auto auto!important;column-gap:3mm!important;padding:3mm!important}
+ body.labels-print-mode .product-label .label-image-wrap{grid-row:2/5!important;height:100%!important}
+ body.labels-print-mode .product-label .label-custom-image{width:100%!important;height:100%!important;max-height:100%!important;transform:scale(1.35)!important}
+ body.labels-print-mode .product-label h3{font-size:22px!important}
+ body.labels-print-mode .product-label .label-price{font-size:32px!important}
+}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -818,7 +847,7 @@ if(id==='labels'){
   if(!Number.isFinite(price)||price<0)return alert('Introduce un precio válido.');
   const formatted=new Intl.NumberFormat('es-CU',{maximumFractionDigits:2}).format(price);
   const imageMarkup=labelImage?'<div class="label-image-wrap label-image-'+labelImageType+'"><img class="label-custom-image" alt="'+esc($('#labImageType').selectedOptions[0].textContent)+'" src="'+labelImage+'"></div>':'';
-  const cards=Array.from({length:n},(_,i)=>'<article class="product-label"><div class="label-top"><span class="label-tag">AFY</span><span class="label-index">'+(i+1)+' / '+n+'</span></div>'+imageMarkup+'<h3>'+esc(p.name)+'</h3><div class="label-rule"></div><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong><div class="label-bottom">AFY · ETIQUETA DE PRODUCTO</div></article>').join('');
+  const cards=Array.from({length:n},(_,i)=>'<article class="product-label"><div class="label-top"><span class="label-index">'+(i+1)+' / '+n+'</span></div>'+imageMarkup+'<h3>'+esc(p.name)+'</h3><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong></article>').join('');
   $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';updateInfo(n);$('#labPrint').disabled=false;
  };
  $('#labPreview').onclick=preview;
