@@ -753,13 +753,13 @@ if(id==='labels'){
   const formatted=new Intl.NumberFormat('es-CU',{maximumFractionDigits:2}).format(price);
   const barcode=p.code?'<img class="label-barcode" alt="Código de barras '+esc(p.code)+'" src="https://quickchart.io/barcode?text='+encodeURIComponent(p.code)+'&type=code128&width=360&height=90&margin=2">':'<div class="label-no-code">Código no especificado</div>';
   const cards=Array.from({length:n},(_,i)=>'<article class="product-label"><div class="label-top"><span class="label-tag">◆</span><span class="label-index">'+(i+1)+' / '+n+'</span></div><h3>'+esc(p.name)+'</h3><div class="label-rule">◆</div><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong>'+barcode+'<div class="label-bottom">'+(p.code?'REF. '+esc(p.code):'AFY · ETIQUETA DE PRODUCTO')+'</div></article>').join('');
-  $('#labOutput').innerHTML='<div class="labels-grid" id="printLabels">'+cards+'</div>';
+  $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';
   updateInfo(n);$('#labPrint').disabled=false;
  };
  $('#labPreview').onclick=preview;
  $('#labProduct').onchange=()=>{const p=items.find(x=>String(x.id)===$('#labProduct').value);if(p){$('#labManualName').value=p.name||'';$('#labManualCode').value=p.code||'';$('#labSize').value=p.price??''}};
  ['labManualName','labManualCode','labQty','labSize'].forEach(id=>$('#'+id).addEventListener('input',()=>{$('#labPrint').disabled=true;$('#labCount').textContent='Vista pendiente'}));
- $('#labPrint').onclick=async()=>{const sheet=$('#printLabels');if(!sheet)return alert('Primero prepara las etiquetas.');const imgs=[...sheet.querySelectorAll('img')];await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=img.onerror=resolve;setTimeout(resolve,8000)})));window.print()};
+ $('#labPrint').onclick=async()=>{const sheet=$('#printLabels');if(!sheet)return alert('Primero prepara las etiquetas.');const imgs=[...sheet.querySelectorAll('img')];await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=img.onerror=resolve;setTimeout(resolve,8000)})));document.body.classList.add('labels-print-mode');window.addEventListener('afterprint',()=>document.body.classList.remove('labels-print-mode'),{once:true});window.print()};
  return
 }
 if(id==='receipts'){
