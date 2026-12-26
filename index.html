@@ -502,6 +502,36 @@ select.field{appearance:auto}
   overflow:hidden!important;text-overflow:clip!important;
  }
 }
+
+/* Nombres de productos: hasta dos líneas, sin cortar palabras */
+.product-label h3{
+ white-space:normal!important;
+ overflow:visible!important;
+ text-overflow:clip!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ display:-webkit-box!important;
+ -webkit-box-orient:vertical!important;
+ -webkit-line-clamp:2!important;
+ line-clamp:2!important;
+ max-height:2.35em!important;
+ line-height:1.15!important;
+ text-align:left!important;
+}
+@media print{
+ body.labels-print-mode .product-label h3{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  line-clamp:2!important;
+  max-height:2.35em!important;
+ }
+}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -1016,7 +1046,7 @@ if(id==='labels'){
   const imageMarkup=labelImage?'<div class="label-image-wrap label-image-'+labelImageType+'"><img class="label-custom-image" alt="'+esc($('#labImageType').selectedOptions[0].textContent)+'" src="'+labelImage+'"></div>':'';
   const cards=Array.from({length:n},(_,i)=>'<article class="product-label">'+imageMarkup+'<h3>'+esc(p.name)+'</h3><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong></article>').join('');
   $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';
-  $('#printLabels').querySelectorAll('.product-label h3').forEach(title=>{let size=18;title.style.setProperty('font-size',size+'px','important');while(size>9&&title.scrollWidth>title.clientWidth+1){size-=0.5;title.style.setProperty('font-size',size+'px','important')}});
+  $('#printLabels').querySelectorAll('.product-label h3').forEach(title=>{const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),style=getComputedStyle(title),family=style.fontFamily,weight=style.fontWeight;const available=Math.max(30,title.clientWidth-3),words=title.textContent.trim().split(/\\s+/);let size=18;while(size>8){ctx.font=weight+' '+size+'px '+family;const widest=Math.max(...words.map(word=>ctx.measureText(word).width));if(widest<=available)break;size-=0.5}title.style.setProperty('font-size',size+'px','important')});
   updateInfo(n);$('#labPrint').disabled=false;
  };
  $('#labPreview').onclick=preview;
