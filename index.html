@@ -1014,9 +1014,10 @@ if(id==='labels'){
   if(!Number.isFinite(price)||price<0)return alert('Introduce un precio válido.');
   const formatted=new Intl.NumberFormat('es-CU',{maximumFractionDigits:2,useGrouping:false}).format(price);
   const imageMarkup=labelImage?'<div class="label-image-wrap label-image-'+labelImageType+'"><img class="label-custom-image" alt="'+esc($('#labImageType').selectedOptions[0].textContent)+'" src="'+labelImage+'"></div>':'';
-  const nameFontSize=Math.max(10,Math.min(18,180/Math.max(String(p.name).length,8)));
-  const cards=Array.from({length:n},(_,i)=>'<article class="product-label">'+imageMarkup+'<h3 style="font-size:'+nameFontSize.toFixed(1)+'px">'+esc(p.name)+'</h3><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong></article>').join('');
-  $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';updateInfo(n);$('#labPrint').disabled=false;
+  const cards=Array.from({length:n},(_,i)=>'<article class="product-label">'+imageMarkup+'<h3>'+esc(p.name)+'</h3><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong></article>').join('');
+  $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';
+  $('#printLabels').querySelectorAll('.product-label h3').forEach(title=>{let size=18;title.style.setProperty('font-size',size+'px','important');while(size>9&&title.scrollWidth>title.clientWidth+1){size-=0.5;title.style.setProperty('font-size',size+'px','important')}});
+  updateInfo(n);$('#labPrint').disabled=false;
  };
  $('#labPreview').onclick=preview;
  $('#labProduct').onchange=()=>{const p=items.find(x=>String(x.id)===$('#labProduct').value);if(p){$('#labManualName').value=p.name||'';$('#labSize').value=p.price??'';invalidate()}};
