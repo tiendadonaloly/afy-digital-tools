@@ -335,6 +335,21 @@ select.field{appearance:auto}
  body.labels-print-mode .product-label h3{font-size:22px!important}
  body.labels-print-mode .product-label .label-price{font-size:32px!important}
 }
+
+/* Corrección de ajuste de nombre y precio en etiquetas 16:9 */
+.product-label{grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;min-width:0!important;overflow:hidden!important}
+.product-label h3{min-width:0!important;width:100%!important;max-width:100%!important;font-size:clamp(13px,1.9vw,18px)!important;line-height:1.12!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;margin:0!important}
+.product-label .label-price{display:block!important;min-width:0!important;width:100%!important;max-width:100%!important;white-space:nowrap!important;overflow:visible!important;font-size:clamp(17px,2.5vw,25px)!important;letter-spacing:-.035em!important;line-height:1.1!important;font-variant-numeric:tabular-nums!important}
+.product-label .label-price span{font-size:.42em!important;letter-spacing:0!important}
+.product-label .label-price-caption{font-size:9px!important;line-height:1!important}
+@media(max-width:390px){
+ .product-label h3{font-size:13px!important}
+ .product-label .label-price{font-size:clamp(16px,5vw,20px)!important}
+}
+@media print{
+ body.labels-print-mode .product-label h3{font-size:16px!important;overflow-wrap:anywhere!important}
+ body.labels-print-mode .product-label .label-price{font-size:22px!important;white-space:nowrap!important}
+}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -845,7 +860,7 @@ if(id==='labels'){
   if(manual)p.name=manual;
   const price=priceRaw!==''?Number(priceRaw):(Number(p.price)||0);
   if(!Number.isFinite(price)||price<0)return alert('Introduce un precio válido.');
-  const formatted=new Intl.NumberFormat('es-CU',{maximumFractionDigits:2}).format(price);
+  const formatted=new Intl.NumberFormat('es-CU',{maximumFractionDigits:2,useGrouping:false}).format(price);
   const imageMarkup=labelImage?'<div class="label-image-wrap label-image-'+labelImageType+'"><img class="label-custom-image" alt="'+esc($('#labImageType').selectedOptions[0].textContent)+'" src="'+labelImage+'"></div>':'';
   const cards=Array.from({length:n},(_,i)=>'<article class="product-label"><div class="label-top"><span class="label-index">'+(i+1)+' / '+n+'</span></div>'+imageMarkup+'<h3>'+esc(p.name)+'</h3><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong></article>').join('');
   $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';updateInfo(n);$('#labPrint').disabled=false;
