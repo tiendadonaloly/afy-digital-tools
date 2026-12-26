@@ -370,6 +370,97 @@ select.field{appearance:auto}
  }
  body.labels-print-mode .product-label .label-index{display:none!important}
 }
+
+/* Distribución final: logotipo a sangre en la columna izquierda */
+.product-label{
+ display:grid!important;
+ grid-template-columns:40% minmax(0,1fr)!important;
+ grid-template-rows:1fr auto 1fr!important;
+ column-gap:0!important;
+ row-gap:3px!important;
+ padding:0!important;
+ overflow:hidden!important;
+ align-items:center!important;
+}
+.product-label .label-image-wrap{
+ grid-column:1!important;
+ grid-row:1/4!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ align-self:stretch!important;
+ display:flex!important;
+ align-items:stretch!important;
+ justify-content:stretch!important;
+ overflow:hidden!important;
+ border-radius:0!important;
+}
+.product-label .label-custom-image{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ transform:none!important;
+}
+.product-label .label-image-logo .label-custom-image{object-fit:cover!important;transform:none!important}
+.product-label h3{
+ grid-column:2!important;
+ grid-row:1!important;
+ align-self:end!important;
+ justify-self:stretch!important;
+ width:auto!important;
+ max-width:100%!important;
+ padding:5px 12px 0!important;
+ text-align:left!important;
+ font-size:clamp(13px,1.9vw,18px)!important;
+ overflow-wrap:anywhere!important;
+}
+.product-label .label-price-caption{
+ grid-column:2!important;
+ grid-row:2!important;
+ align-self:center!important;
+ padding:0 12px!important;
+ text-align:left!important;
+}
+.product-label .label-price{
+ grid-column:2!important;
+ grid-row:3!important;
+ align-self:start!important;
+ padding:0 12px 5px!important;
+ text-align:left!important;
+ font-size:clamp(17px,2.5vw,25px)!important;
+ white-space:nowrap!important;
+}
+.product-label .label-price span{font-size:.42em!important}
+.product-label .label-top,.product-label .label-index,.product-label .label-tag,.product-label .label-bottom,.product-label .label-rule{display:none!important}
+@media(max-width:390px){
+ .product-label{grid-template-columns:40% minmax(0,1fr)!important}
+ .product-label h3{font-size:13px!important;padding-left:8px!important;padding-right:6px!important}
+ .product-label .label-price-caption{padding-left:8px!important}
+ .product-label .label-price{font-size:clamp(16px,5vw,20px)!important;padding-left:8px!important;padding-right:5px!important}
+}
+@media print{
+ body.labels-print-mode .product-label{
+  display:grid!important;
+  grid-template-columns:40% minmax(0,1fr)!important;
+  grid-template-rows:1fr auto 1fr!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#f3e4c8!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+ body.labels-print-mode .product-label .label-image-wrap{grid-column:1!important;grid-row:1/4!important;width:100%!important;height:100%!important;margin:0!important}
+ body.labels-print-mode .product-label .label-custom-image{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;transform:none!important}
+ body.labels-print-mode .product-label h3{grid-column:2!important;grid-row:1!important;font-size:16px!important;padding:5px 3mm 0!important}
+ body.labels-print-mode .product-label .label-price-caption{grid-column:2!important;grid-row:2!important;padding:0 3mm!important}
+ body.labels-print-mode .product-label .label-price{grid-column:2!important;grid-row:3!important;font-size:22px!important;padding:0 3mm 2mm!important}
+}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -882,7 +973,7 @@ if(id==='labels'){
   if(!Number.isFinite(price)||price<0)return alert('Introduce un precio válido.');
   const formatted=new Intl.NumberFormat('es-CU',{maximumFractionDigits:2,useGrouping:false}).format(price);
   const imageMarkup=labelImage?'<div class="label-image-wrap label-image-'+labelImageType+'"><img class="label-custom-image" alt="'+esc($('#labImageType').selectedOptions[0].textContent)+'" src="'+labelImage+'"></div>':'';
-  const cards=Array.from({length:n},(_,i)=>'<article class="product-label"><div class="label-top"></div>'+imageMarkup+'<h3>'+esc(p.name)+'</h3><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong></article>').join('');
+  const cards=Array.from({length:n},(_,i)=>'<article class="product-label">'+imageMarkup+'<h3>'+esc(p.name)+'</h3><small class="label-price-caption">PRECIO</small><strong class="label-price">'+esc(formatted)+' <span>CUP</span></strong></article>').join('');
   $('#labOutput').innerHTML='<div class="print-sheet labels-grid" id="printLabels">'+cards+'</div>';updateInfo(n);$('#labPrint').disabled=false;
  };
  $('#labPreview').onclick=preview;
