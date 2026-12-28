@@ -862,7 +862,7 @@ if(id==='currency'||id==='livecurrency'){
  const elToqueCurrencies=[['CUP','Peso cubano'],['MLC','Moneda libremente convertible'],['USD','Dólar estadounidense'],['EUR','Euro'],['CAD','Dólar canadiense'],['MXN','Peso mexicano'],['ZELLE','Zelle'],['CLA','Tarjeta Clásica'],['BTC','Bitcoin'],['TRX','TRON'],['USDT_TRC20','USDT (TRC20)']];
  const preferredCodes=['CUP','MLC','USD','EUR','CAD','MXN','GBP','CHF','JPY','CNY','BRL','DOP','COP','AUD'];
  const preferredNames={CUP:'Peso cubano',MLC:'Moneda libremente convertible',USD:'Dólar estadounidense',EUR:'Euro',CAD:'Dólar canadiense',MXN:'Peso mexicano',GBP:'Libra esterlina',CHF:'Franco suizo',JPY:'Yen japonés',CNY:'Yuan chino',BRL:'Real brasileño',DOP:'Peso dominicano',ARS:'Peso argentino',CLP:'Peso chileno',COP:'Peso colombiano',PEN:'Sol peruano',RUB:'Rublo ruso',TRY:'Lira turca',AUD:'Dólar australiano',NZD:'Dólar neozelandés'};
- let internationalCurrencies=[];
+ let internationalCurrencies=[],internationalCatalogProvider='Frankfurter';
  const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const optionHtml=(x,selected)=>'<option value="'+escapeHtml(x[0])+'" '+(x[0]===selected?'selected':'')+'>'+escapeHtml(x[0]+' — '+x[1])+'</option>';
  const makeOptions=(items,selected,international=false)=>{
@@ -899,8 +899,22 @@ if(id==='currency'||id==='livecurrency'){
    byCode.set('CUP',['CUP','Peso cubano · solo disponible con elTOQUE']);
    byCode.set('MLC',['MLC','Moneda libremente convertible · solo disponible con elTOQUE']);
    internationalCurrencies=Array.from(byCode.values());
+   internationalCatalogProvider='Frankfurter';
    return internationalCurrencies.length>0;
-  }catch{return false}
+  }catch(primaryError){
+   try{
+    const res=await fetch('https://open.er-api.com/v6/latest/USD');
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    if(data.result!=='success'||!data.rates)throw new Error('Respuesta alternativa no válida');
+    const byCode=new Map(Object.keys(data.rates).map(code=>[code,[code,preferredNames[code]||code]]));
+    byCode.set('CUP',['CUP','Peso cubano · solo disponible con elTOQUE']);
+    byCode.set('MLC',['MLC','Moneda libremente convertible · solo disponible con elTOQUE']);
+    internationalCurrencies=Array.from(byCode.values());
+    internationalCatalogProvider='ExchangeRate-API';
+    return internationalCurrencies.length>0;
+   }catch{return false}
+  }
  };
  const updateSource=async()=>{
   const intl=source.value==='international';
@@ -912,7 +926,7 @@ if(id==='currency'||id==='livecurrency'){
     const preferredFrom=internationalCurrencies.some(x=>x[0]==='USD')?'USD':internationalCurrencies[0][0];
     const preferredTo=internationalCurrencies.some(x=>x[0]==='EUR')?'EUR':internationalCurrencies.find(x=>x[0]!==preferredFrom)?.[0]||preferredFrom;
     setCurrencyOptions(internationalCurrencies,preferredFrom,preferredTo,true);
-    result.innerHTML='<div class="currency-empty"><span>🌐</span><b>Referencia internacional lista</b><small>Las monedas habituales aparecen primero. CUP y MLC se muestran, pero requieren elTOQUE.</small></div>';
+    result.innerHTML='<div class="currency-empty"><span>🌐</span><b>Referencia internacional lista</b><small>Las monedas habituales aparecen primero. Fuente de catálogo: '+escapeHtml(internationalCatalogProvider)+'. CUP y MLC requieren elTOQUE.</small></div>';
    }else{
     internationalCurrencies=[['CUP','Peso cubano · solo disponible con elTOQUE'],['MLC','Moneda libremente convertible · solo disponible con elTOQUE'],['USD','Dólar estadounidense'],['EUR','Euro'],['CAD','Dólar canadiense'],['MXN','Peso mexicano']];
     setCurrencyOptions(internationalCurrencies,'USD','EUR',true);
@@ -953,11 +967,23 @@ if(id==='currency'||id==='livecurrency'){
     const factor=ra/rb,value=n*factor,date=[data.fecha,data.hora].filter(Boolean).join(' · ')+' (hora de La Habana)';
     renderConversion(fmt(n)+' '+a,a,b,fmt(value)+' '+b,fmt(factor),date,'Tasa elTOQUE');
    }else{
-    const response=await fetch('https://api.frankfurter.dev/v2/rate/'+encodeURIComponent(a)+'/'+encodeURIComponent(b));
-    if(!response.ok)throw new Error(response.status===404?'El servicio internacional no ofrece una tasa para esa combinación de monedas. Prueba con otra moneda o usa elTOQUE para CUP y MLC.':'El servicio internacional respondió con el error '+response.status+'.');
-    const data=await response.json(),factor=Number(data.rate);
-    if(!Number.isFinite(factor)||factor<=0)throw new Error('No hay una tasa internacional disponible para esas monedas.');
-    renderConversion(fmt(n)+' '+a,a,b,fmt(n*factor)+' '+b,fmt(factor),data.date,'Referencia internacional');
+    let factor,date,label;
+    try{
+     const response=await fetch('https://api.frankfurter.dev/v2/rate/'+encodeURIComponent(a)+'/'+encodeURIComponent(b));
+     if(!response.ok)throw new Error('Frankfurter HTTP '+response.status);
+     const data=await response.json();
+     factor=Number(data.rate);date=data.date;label='Referencia internacional · Frankfurter';
+     if(!Number.isFinite(factor)||factor<=0)throw new Error('Frankfurter no devolvió una tasa válida.');
+    }catch(primaryError){
+     const response=await fetch('https://open.er-api.com/v6/latest/'+encodeURIComponent(a));
+     if(!response.ok)throw new Error('No se pudo conectar con las fuentes internacionales. Comprueba la conexión e inténtalo de nuevo.');
+     const data=await response.json();
+     if(data.result!=='success'||!data.rates)throw new Error('La fuente alternativa no pudo consultar la moneda de origen.');
+     factor=Number(data.rates[b]);date=data.time_last_update_utc||'actualización diaria';label='Referencia internacional · ExchangeRate-API';
+     if(!Number.isFinite(factor)||factor<=0)throw new Error('Ninguna fuente internacional ofrece una tasa para esta combinación. Prueba otra moneda o elTOQUE para CUP y MLC.');
+     rateNote.innerHTML='Fuente alternativa: tasas actualizadas diariamente por <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a>.';
+    }
+    renderConversion(fmt(n)+' '+a,a,b,fmt(n*factor)+' '+b,fmt(factor),date,label);
    }
   }catch(e){
    result.innerHTML='<div class="currency-error"><b>No se pudo completar la conversión</b><span>'+escapeHtml(e.message||'Comprueba la conexión e inténtalo de nuevo.')+'</span></div>';
