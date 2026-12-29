@@ -842,6 +842,16 @@ quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .afy-chat-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}.afy-chat-suggestion{display:grid;grid-template-columns:27px 1fr;column-gap:8px;align-items:center;padding:13px 12px;border:1px solid #294633;border-radius:14px;background:linear-gradient(145deg,#14251a,#101a13);color:#e8f7eb;text-align:left;cursor:pointer}.afy-chat-suggestion>span{grid-row:span 2;font-size:20px}.afy-chat-suggestion b{font-size:12px}.afy-chat-suggestion small{margin-top:3px;color:#8fa596;font-size:10px}.afy-chat-suggestion:active{border-color:#70d987;background:#193322}
 .afy-chat-user{display:flex;flex-direction:column;align-items:flex-end;margin:12px 0 18px}.afy-chat-user-label{font-size:9px;letter-spacing:1px;color:#82c891;font-weight:850;margin:0 5px 5px}.afy-chat-user p{max-width:85%;margin:0;padding:12px 15px;border:1px solid #356344;border-radius:16px 16px 4px 16px;background:#193b25;color:#effff1;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .afy-chat-composer{display:flex;align-items:flex-end;gap:10px;margin:0 14px;padding:9px 10px 9px 14px;border:1px solid #34513c;border-radius:17px;background:#111b14;box-shadow:0 8px 28px #0004}.afy-chat-composer textarea{flex:1;min-width:0;max-height:110px;resize:vertical;border:0;outline:0;background:transparent;color:#f0fff2;font:inherit;font-size:14px;line-height:1.5;padding:7px 0}.afy-chat-composer textarea::placeholder{color:#809487}.afy-chat-composer button{flex:0 0 39px;width:39px;height:39px;border:0;border-radius:12px;background:linear-gradient(145deg,#5ce47a,#269b4b);color:#07130a;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px #39c96133}.afy-chat-foot{display:flex;justify-content:space-between;gap:8px;padding:10px 17px 13px;color:#718778;font-size:9px}.afy-chat-notice{display:none;margin:0 14px 13px;padding:11px 13px;border:1px solid #69552c;border-radius:11px;background:#241d10;color:#e9d6a6;font-size:11px;line-height:1.5}.afy-chat-notice.show{display:block}
+.afy-chat-download{display:none;margin:10px 14px 12px;padding:13px 14px;border:1px solid #315b3b;border-radius:13px;background:linear-gradient(145deg,#13271a,#0d1811);color:#e8f8eb}
+.afy-chat-download.show{display:block}
+.afy-chat-download-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;font-weight:800}
+.afy-chat-download-percent{color:#9effad;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.afy-chat-download-track{height:9px;margin:10px 0 7px;border-radius:99px;background:#26392b;overflow:hidden;border:1px solid #38513e}
+.afy-chat-download-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#31b957,#9affaa);transition:width .25s ease}
+.afy-chat-download-detail{display:flex;justify-content:space-between;gap:8px;color:#9bb3a0;font-size:10px;line-height:1.45}
+.afy-chat-download-success{display:none;margin:10px 14px 12px;padding:12px 14px;border:1px solid #3c8a50;border-radius:13px;background:#102a18;color:#c9ffd2;font-size:12px;line-height:1.5}
+.afy-chat-download-success.show{display:block}
+
 .afy-chat-assistant{display:flex;gap:9px;margin:18px 0}.afy-chat-assistant-mark{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#183b23;border:1px solid #3f7950;color:#a6ffb7}.afy-chat-assistant-content{max-width:90%;min-width:0}.afy-chat-assistant-label{display:block;color:#a2c9aa;font-size:9px;font-weight:850;letter-spacing:1px;margin:1px 0 6px}.afy-chat-assistant p{margin:0;color:#e6f1e8;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.afy-chat-error{margin:12px 0;padding:11px 13px;border:1px solid #69552c;border-radius:11px;background:#241d10;color:#e9d6a6;font-size:11px;line-height:1.5}.afy-chat-composer button:disabled{opacity:.45;cursor:wait}.afy-chat-state.ready .afy-chat-state-dot{background:#67df83;box-shadow:0 0 9px #67df83}.afy-chat-state.loading .afy-chat-state-dot{background:#e6b75c;animation:afyTyping 1s infinite}@keyframes afyTyping{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
 @media(max-width:520px){.afy-chat{min-height:560px;max-height:74vh;border-radius:17px}.afy-chat-top{padding:12px}.afy-chat-body{padding:21px 12px}.afy-chat-suggestions{gap:8px}.afy-chat-suggestion{padding:11px 9px;grid-template-columns:23px 1fr}.afy-chat-suggestion b{font-size:11px}.afy-chat-suggestion small{font-size:9px}.afy-chat-foot{font-size:8px}.afy-chat-new{padding:9px 10px}}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
@@ -872,8 +882,25 @@ function panel(title,body){if(activeCleanup){activeCleanup();activeCleanup=null}
 function out(v){const el=$('#result');if(el)el.textContent=String(v)}
 function openTool(id){work.dataset.tool=id;let body='',title=tools.find(t=>t[0]===id)[2];
 if(id==='ai'){
- panel(title,`<section class="afy-chat" aria-label="Chat AFY IA"><header class="afy-chat-top"><div class="afy-chat-identity"><span class="afy-chat-mark">✦</span><div><strong>AFY IA</strong><small>Asistente inteligente privado</small></div></div><button type="button" class="afy-chat-new" id="afyChatNew">＋ Nuevo chat</button></header><div class="afy-chat-state" id="afyChatState"><span class="afy-chat-state-dot"></span><span id="afyChatStateText">IA local · preparada</span></div><div class="afy-chat-body" id="afyChatBody"><div class="afy-chat-welcome" id="afyChatWelcome"><div class="afy-chat-orbit">✦</div><h2>¿En qué puedo ayudarte?</h2><p>Pregunta, redacta, resume, aprende y desarrolla tus ideas.</p><div class="afy-chat-suggestions"><button type="button" class="afy-chat-suggestion" data-prompt="Ayúdame a redactar un texto claro y profesional."><span>✍️</span><b>Redactar un texto</b><small>Mensajes y documentos</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Explícame este tema de forma sencilla y con ejemplos."><span>🧠</span><b>Explicar un tema</b><small>Ideas paso a paso</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Resume esta información y destaca los puntos importantes: "><span>📄</span><b>Hacer un resumen</b><small>Puntos importantes</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Dame ideas creativas y prácticas para organizar un proyecto."><span>💡</span><b>Generar ideas</b><small>Proyectos y tareas</small></button></div></div></div><form class="afy-chat-composer" id="afyChatForm"><textarea id="afyChatInput" rows="1" maxlength="4000" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje"></textarea><button type="submit" id="afyChatSend" aria-label="Enviar mensaje">➤</button></form><div class="afy-chat-foot"><span>✧ Diseñado por AFY</span><span>Guardado en este dispositivo</span></div></section>`);
+ panel(title,`<section class="afy-chat" aria-label="Chat AFY IA"><header class="afy-chat-top"><div class="afy-chat-identity"><span class="afy-chat-mark">✦</span><div><strong>AFY IA</strong><small>Asistente inteligente privado</small></div></div><button type="button" class="afy-chat-new" id="afyChatNew">＋ Nuevo chat</button></header><div class="afy-chat-download" id="afyChatDownload" aria-live="polite"><div class="afy-chat-download-head"><span id="afyChatDownloadLabel">Descargando archivos de AFY IA…</span><span class="afy-chat-download-percent" id="afyChatDownloadPercent">0%</span></div><div class="afy-chat-download-track"><div class="afy-chat-download-fill" id="afyChatDownloadFill"></div></div><div class="afy-chat-download-detail"><span id="afyChatDownloadBytes">Calculando tamaño…</span><span id="afyChatDownloadFile">Preparando descarga</span></div></div><div class="afy-chat-download-success" id="afyChatDownloadSuccess" role="status">✓ **Modelo descargado y preparado.** Puedes utilizar AFY IA sin Internet mientras el navegador conserve los archivos descargados en este dispositivo.</div><div class="afy-chat-body" id="afyChatBody"><div class="afy-chat-welcome" id="afyChatWelcome"><div class="afy-chat-orbit">✦</div><h2>¿En qué puedo ayudarte?</h2><p>Pregunta, redacta, resume, aprende y desarrolla tus ideas.</p><div class="afy-chat-suggestions"><button type="button" class="afy-chat-suggestion" data-prompt="Ayúdame a redactar un texto claro y profesional."><span>✍️</span><b>Redactar un texto</b><small>Mensajes y documentos</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Explícame este tema de forma sencilla y con ejemplos."><span>🧠</span><b>Explicar un tema</b><small>Ideas paso a paso</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Resume esta información y destaca los puntos importantes: "><span>📄</span><b>Hacer un resumen</b><small>Puntos importantes</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Dame ideas creativas y prácticas para organizar un proyecto."><span>💡</span><b>Generar ideas</b><small>Proyectos y tareas</small></button></div></div></div><form class="afy-chat-composer" id="afyChatForm"><textarea id="afyChatInput" rows="1" maxlength="4000" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje"></textarea><button type="submit" id="afyChatSend" aria-label="Enviar mensaje">➤</button></form><div class="afy-chat-foot"><span>✧ Diseñado por AFY</span><span>Guardado en este dispositivo</span></div></section>`);
  const body=$('#afyChatBody'),input=$('#afyChatInput'),form=$('#afyChatForm'),send=$('#afyChatSend'),state=$('#afyChatState'),stateText=$('#afyChatStateText');
+ const downloadBox=$('#afyChatDownload'),downloadLabel=$('#afyChatDownloadLabel'),downloadPercent=$('#afyChatDownloadPercent'),downloadFill=$('#afyChatDownloadFill'),downloadBytes=$('#afyChatDownloadBytes'),downloadFile=$('#afyChatDownloadFile'),downloadSuccess=$('#afyChatDownloadSuccess');
+ const formatBytes=n=>{if(!Number.isFinite(n)||n<=0)return '0 MB';const mb=n/1048576;return mb>=1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(1)+' MB'};
+ const showDownload=(pct,loaded,total,file)=>{
+  downloadBox.classList.add('show');downloadSuccess.classList.remove('show');
+  const p=Math.max(0,Math.min(100,Number(pct)||0));
+  downloadPercent.textContent=Math.floor(p)+'%';downloadFill.style.width=p+'%';
+  downloadBytes.textContent=total>0?formatBytes(loaded)+' de '+formatBytes(total):formatBytes(loaded)+' descargados';
+  downloadFile.textContent=file||'Descargando archivos';
+ };
+ const finishDownload=()=>{
+  downloadBox.classList.remove('show');downloadSuccess.classList.add('show');
+  downloadLabel.textContent='Descarga completada';
+  downloadPercent.textContent='100%';downloadFill.style.width='100%';
+  downloadBytes.textContent='Todos los archivos del modelo están preparados';
+  downloadFile.textContent='Listo para usar';
+ };
+
  const key='afy_ia_local_conversation_v1',system={role:'system',content:'Eres AFY IA, un asistente útil, claro y respetuoso. Responde en español salvo que el usuario pida otro idioma. Sé preciso, explica con ejemplos cuando ayude y reconoce cuando no sabes algo. No inventes datos.'};
  let conversation=[],runtime=null,loading=null,busy=false,downloadAccepted=localStorage.getItem('afy_ia_qwen_download_confirmed_v1')==='1';
  const escapeText=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -891,7 +918,7 @@ if(id==='ai'){
   loading=(async()=>{
    setState('loading','Preparando la descarga de Qwen…');
    const lib=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0');
-   const create=opts=>lib.pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{dtype:'q4',...opts});
+   const create=opts=>lib.pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{dtype:'q4',...opts,progress_callback:info=>{if(info.status==='progress_total'){showDownload(info.progress,info.loaded,info.total,'Descarga total del modelo')}else if(info.status==='progress'){showDownload(info.progress,info.loaded,info.total,info.file||'Descargando archivo')}else if(info.status==='download'||info.status==='initiate'){downloadLabel.textContent='Descargando archivos de AFY IA…';downloadFile.textContent=info.file||'Preparando archivo'}else if(info.status==='ready'){finishDownload()}}});
    let model;
    if(navigator.gpu){
     try{model=await create({device:'webgpu'})}
@@ -900,6 +927,7 @@ if(id==='ai'){
     model=await create({});
    }
    runtime={model,TextStreamer:lib.TextStreamer};
+   finishDownload();
    return runtime;
   })();
   try{return await loading}catch(e){loading=null;throw e}
@@ -917,6 +945,7 @@ if(id==='ai'){
    const answer=output.textContent.trim()||'No pude generar una respuesta. Inténtalo de nuevo.';
    conversation.push({role:'assistant',content:answer});save()
   }catch(err){
+   downloadBox.classList.remove('show');
    reply.remove();const warning=document.createElement('div');warning.className='afy-chat-error';warning.textContent='No se pudo cargar la IA. Comprueba tu conexión, el espacio disponible y la memoria del teléfono. La descarga inicial consume aproximadamente 786 MB por el archivo principal, más archivos auxiliares.';body.appendChild(warning);setState('','IA sin cargar · revisa conexión o memoria')
   }finally{busy=false;send.disabled=false;input.disabled=false;input.focus();body.scrollTop=body.scrollHeight}
  };
