@@ -659,7 +659,7 @@ if(id==='imcguide'){
  <h4>Calculadora internacional de IMC</h4>
  <p>Introduce la edad, el sexo de referencia cuando corresponda, la estatura o longitud y el peso. La herramienta selecciona automáticamente la referencia OMS apropiada.</p>
  <div class="biz-fields">
-  <div><label for="imcSex">Sexo para la referencia infantil</label><select class="field" id="imcSex"><option value="">Seleccionar si es menor de 19 años</option><option value="male">Masculino</option><option value="female">Femenino</option></select></div>
+  <div><label for="imcSex">Sexo para la referencia OMS infantil</label><select class="field" id="imcSex"><option value="">Seleccionar para edades de 0 a 19 años</option><option value="male">Masculino</option><option value="female">Femenino</option></select></div>
   <div><label for="imcYears">Edad (años)</label><input class="field" id="imcYears" type="number" min="0" max="120" step="1" placeholder="Ej. 25"></div>
   <div><label for="imcMonths">Meses adicionales</label><input class="field" id="imcMonths" type="number" min="0" max="11" step="1" value="0"></div>
   <div><label for="imcDays">Días adicionales (opcional)</label><input class="field" id="imcDays" type="number" min="0" max="30" step="1" value="0"></div>
@@ -683,7 +683,7 @@ if(id==='imcguide'){
  </div>`);
  let refs05=null,refs519=null,loadingRefs=null;
  const parseRefs=(raw,withMode)=>{const lines=raw.trim().split(/\r?\n/),head=lines.shift().split('\t').map(x=>x.toLowerCase()),ix={};head.forEach((x,i)=>ix[x]=i);const map=new Map();for(const line of lines){if(!line.trim())continue;const v=line.split('\t'),sex=Number(v[ix.sex]),age=Number(v[ix.age]);map.set(sex+':'+age,{L:Number(v[ix.l]),M:Number(v[ix.m]),S:Number(v[ix.s]),mode:withMode?v[ix.loh]:null})}return map};
- const loadRefs=()=>{if(refs05&&refs519)return Promise.resolve();if(!loadingRefs)loadingRefs=Promise.all([fetch('./data/who_bmi_0_5.tsv'),fetch('./data/who_bmi_5_19.tsv')]).then(async rs=>{if(rs.some(r=>!r.ok))throw new Error('No se pudieron descargar las tablas OMS.');const texts=await Promise.all(rs.map(r=>r.text()));refs05=parseRefs(texts[0],true);refs519=parseRefs(texts[1],false)});return loadingRefs};
+ const loadRefs=()=>{if(refs05&&refs519)return Promise.resolve();if(!loadingRefs)loadingRefs=Promise.all([fetch('./data/who_bmi_0_5.tsv'),fetch('./data/who_bmi_5_19.tsv')]).then(async rs=>{if(rs.some(r=>!r.ok))throw new Error('No se pudieron descargar las tablas OMS.');const texts=await Promise.all(rs.map(r=>r.text()));refs05=parseRefs(texts[0],true);refs519=parseRefs(texts[1],false)}).catch(e=>{loadingRefs=null;throw e});return loadingRefs};
  const erf=x=>{const sign=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return sign*y};
  const percentile=z=>Math.max(0,Math.min(100,50*(1+erf(z/Math.SQRT2))));
  const measureAt=(z,L,M,S)=>Math.abs(L)<1e-12?M*Math.exp(S*z):M*Math.pow(1+L*S*z,1/L);
