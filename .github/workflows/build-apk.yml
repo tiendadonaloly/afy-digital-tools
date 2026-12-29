@@ -33,27 +33,32 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
-      - name: Add Android location permissions for GPS speedometer
+      - name: Add Android permissions for AFY tools
         run: |
           python3 - <<'PY'
           from pathlib import Path
           p = Path('android/app/src/main/AndroidManifest.xml')
           s = p.read_text()
-          permissions = [
+          declarations = [
               '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
               '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
+              '    <uses-permission android:name="android.permission.CAMERA" />',
+              '    <uses-permission android:name="android.permission.RECORD_AUDIO" />',
+              '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
               '    <uses-feature android:name="android.hardware.location.gps" android:required="false" />',
+              '    <uses-feature android:name="android.hardware.camera" android:required="false" />',
+              '    <uses-feature android:name="android.hardware.microphone" android:required="false" />',
           ]
-          missing = [line for line in permissions if line not in s]
+          missing = [line for line in declarations if line not in s]
           if missing:
               marker = '    <application'
               if marker not in s:
                   raise SystemExit('No se encontró la etiqueta application del manifiesto Android.')
-              s = s.replace(marker, '\\n'.join(missing) + '\\n' + marker, 1)
+              s = s.replace(marker, "\\n".join(missing) + "\\n" + marker, 1)
               p.write_text(s)
-          print('Permisos GPS configurados en AndroidManifest.xml')
+          print('Permisos de ubicación, cámara, micrófono y notificaciones configurados.')
           PY
-          grep -E 'ACCESS_(COARSE|FINE)_LOCATION|hardware.location.gps' android/app/src/main/AndroidManifest.xml
+          grep -E 'ACCESS_(COARSE|FINE)_LOCATION|permission.CAMERA|RECORD_AUDIO|POST_NOTIFICATIONS|hardware.(location.gps|camera|microphone)' android/app/src/main/AndroidManifest.xml
       - name: Generate official AFY icons
         run: |
           npm install --no-save sharp
