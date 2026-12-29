@@ -1,4 +1,5 @@
 name: Build AFY DIGITAL TOOLS APK
+# Rebuild requested for the current AFY DIGITAL TOOLS web release, including QR scanner.
 
 on:
   workflow_dispatch:
