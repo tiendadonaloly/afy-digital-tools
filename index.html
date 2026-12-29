@@ -533,45 +533,45 @@ select.field{appearance:auto}
  }
 }
 
-/* AFY refresh: compact tool-box interface inspired by classic all-in-one tool grids */
-:root{--bg:#071014;--panel:#102027;--panel2:#152b32;--line:#25434a;--green:#75e6b1;--muted:#a0b7b8;--white:#eff8f6}
-body{background:radial-gradient(ellipse at 50% -18%,#16434a 0,transparent 42%),linear-gradient(180deg,#08151a 0%,#071014 55%,#081216 100%)}
+/* AFY visual system: compact all-in-one tool grid, preserving original black and green brand */
+:root{--bg:#080b09;--panel:#111713;--panel2:#171f1a;--line:#26342b;--green:#80ef9a;--muted:#9aa99e;--white:#f2f7f3}
+body{background:radial-gradient(ellipse at 75% -10%,#173b25 0,transparent 38%),var(--bg)}
 .shell{max-width:980px;padding:18px 22px}
 .top{margin-bottom:16px}
-.brand-logo{background:#071216;border:1px solid #29474c}
-.hero{padding:18px 21px;border-radius:17px;margin-bottom:15px;background:linear-gradient(125deg,#12343a,#10252c 58%,#102027);border-color:#2b5055;box-shadow:0 12px 30px #0003}
-.hero .eyebrow{color:#8aeac1}
+.brand-logo{background:#050705;border:1px solid #26342b}
+.hero{padding:18px 21px;border-radius:17px;margin-bottom:15px;background:linear-gradient(120deg,#14251a,#101612 70%);border-color:#26342b;box-shadow:0 12px 30px #0005}
+.hero .eyebrow{color:var(--green)}
 .hero h1{font-size:clamp(21px,3.5vw,30px);margin:5px 0}
 .hero p{font-size:12px;line-height:1.45}
-.search{background:#102127;border-color:#2a4b51;border-radius:14px;padding:13px 15px;box-shadow:inset 0 1px 0 #ffffff08}
-.view-heading{margin:12px 2px 12px}
+.search{background:var(--panel);border-color:var(--line);border-radius:14px;padding:13px 15px;box-shadow:inset 0 1px 0 #ffffff08}
+.view-heading{margin:12px 2px}
 .view-heading h2{font-size:16px;letter-spacing:.2px}
-.view-heading span{color:#83a4a5}
+.view-heading span{color:var(--muted)}
 .quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.tile,.quick-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;min-width:0;min-height:108px;padding:13px 7px 11px;border:1px solid #29484e;border-radius:15px;background:linear-gradient(155deg,#142b32,#0e2026 80%);box-shadow:0 5px 13px #0002;transition:transform .16s,border-color .16s,background .16s}
-.tile:active,.quick-tile:active{transform:scale(.97);background:#19363c}
-.tile:hover{border-color:#65cda7;transform:translateY(-2px)}
-.tile .ico,.quick-tile .ico{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 9px;border-radius:13px;background:#1c3b40;border:1px solid #31595a;font-size:23px}
-.tile b,.quick-tile b{display:block;margin:0;color:#edf8f5;font-size:11px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.tile,.quick-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;min-width:0;min-height:108px;padding:13px 7px 11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,#151e18,#0e1410 80%);box-shadow:0 5px 13px #0003;transition:transform .16s,border-color .16s,background .16s}
+.tile:active,.quick-tile:active{transform:scale(.97);background:#1a2b1e}
+.tile:hover{border-color:#4b805a;transform:translateY(-2px)}
+.tile .ico,.quick-tile .ico{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 9px;border-radius:13px;background:#1c3022;border:1px solid #31543a;font-size:23px}
+.tile b,.quick-tile b{display:block;margin:0;color:var(--white);font-size:11px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
 .tile small,.quick-tile small{display:none}
-.fav-toggle{position:absolute;right:6px;top:5px;z-index:2;font-size:15px;color:#9bb7b5;line-height:1;padding:3px}
+.fav-toggle{position:absolute;right:6px;top:5px;z-index:2;font-size:15px;color:var(--muted);line-height:1;padding:3px}
 .fav-toggle.is-fav{color:#ff8293}
 .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.category-card{min-height:84px;padding:12px;border-radius:15px;background:linear-gradient(145deg,#142c33,#0d1e24);border-color:#29484e;box-shadow:0 5px 13px #0002}
-.category-card:hover{border-color:#65cda7;background:#19353a}
-.category-icon{width:39px;height:39px;flex-basis:39px;border-radius:12px;background:#1c3b40;border:1px solid #31595a;font-size:20px}
+.category-card{min-height:84px;padding:12px;border-radius:15px;background:linear-gradient(145deg,#141d17,#0f1511);border-color:var(--line);box-shadow:0 5px 13px #0003}
+.category-card:hover{border-color:#4b805a;background:#17231b}
+.category-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#1c3022;border:1px solid #31543a;font-size:20px}
 .category-copy b{font-size:12px}
 .category-copy small{font-size:10px;line-height:1.25}
-.category-copy em{color:#83e5b7;font-size:9px}
+.category-copy em{color:var(--green);font-size:9px}
 .section-bar{margin:8px 0 13px}
 .section-title{font-size:17px}
-.back-home{background:#142b31;border-color:#2b4a50;color:#8ce8bd}
-.workspace{background:#061014ed}
-.modal{background:#102027;border-color:#2a4b51}
-.field{background:#08161b;border-color:#2a4b51}
-.secondary{background:#183139;border-color:#31535a}
-.result{background:#0c1c20;border-color:#2c5b4b;color:#8ce8bd}
-.afy-channel{background:linear-gradient(135deg,#123b32,#102a28);border-color:#32745e}
+.back-home{background:var(--panel2);border-color:var(--line);color:var(--green)}
+.workspace{background:#050806ed}
+.modal{background:var(--panel);border-color:var(--line)}
+.field{background:#090e0b;border-color:var(--line)}
+.secondary{background:var(--panel2);border-color:#34453a}
+.result{background:#0b130e;border-color:#284432;color:var(--green)}
+.afy-channel{background:linear-gradient(135deg,#12351e,#102016);border-color:#287b45}
 @media(max-width:700px){
  .shell{padding:12px 12px 22px}
  .top{margin-bottom:12px}
@@ -596,12 +596,8 @@ body{background:radial-gradient(ellipse at 50% -18%,#16434a 0,transparent 42%),l
  .view-heading h2{font-size:15px}
  .section-title{font-size:16px}
 }
-@media(max-width:360px){
- .quick-grid,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .category-grid{grid-template-columns:1fr}
-}
+@media(max-width:360px){.quick-grid,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-grid{grid-template-columns:1fr}}
 @media(min-width:900px){.quick-grid,.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
