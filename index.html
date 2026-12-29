@@ -644,20 +644,57 @@ main.shell{height:auto;min-height:100vh;overflow:visible}
 #toolsView{display:block}
 #grid{display:grid;grid-auto-flow:row;align-content:start}
 
-/* Ajuste compacto de tarjetas: conserva la cuadrícula y reduce el espacio vertical. */
-#grid .tile{min-height:108px;padding:11px 12px;gap:4px;border-radius:14px}
-#grid .tile .ico{width:34px;height:34px;margin-bottom:3px;border-radius:10px;font-size:19px}
-#grid .tile b{font-size:12px;line-height:1.22}
-#grid .tile small{font-size:9.5px;line-height:1.3}
-#grid .tile .fav-toggle{top:9px;right:9px;width:24px;height:24px}
-@media(max-width:420px){
- #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- #grid .tile{min-height:96px;padding:9px 9px 8px;gap:3px;border-radius:12px}
- #grid .tile .ico{width:29px;height:29px;margin-bottom:2px;border-radius:9px;font-size:17px}
- #grid .tile b{font-size:11px;line-height:1.18;margin:0}
- #grid .tile small{font-size:8.5px;line-height:1.25}
- #grid .tile .fav-toggle{top:7px;right:7px;width:22px;height:22px}
+quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile,.quick-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;min-width:0;min-height:108px;padding:13px 7px 11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,#151e18,#0e1410 80%);box-shadow:0 5px 13px #0003;transition:transform .16s,border-color .16s,background .16s}
+.tile:active,.quick-tile:active{transform:scale(.97);background:#1a2b1e}
+.tile:hover{border-color:#4b805a;transform:translateY(-2px)}
+.tile .ico,.quick-tile .ico{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 9px;border-radius:13px;background:#1c3022;border:1px solid #31543a;font-size:23px}
+.tile b,.quick-tile b{display:block;margin:0;color:var(--white);font-size:11px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.tile small,.quick-tile small{display:none}
+.fav-toggle{position:absolute;right:6px;top:5px;z-index:2;font-size:15px;color:var(--muted);line-height:1;padding:3px}
+.fav-toggle.is-fav{color:#ff8293}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.category-card{min-height:84px;padding:12px;border-radius:15px;background:linear-gradient(145deg,#141d17,#0f1511);border-color:var(--line);box-shadow:0 5px 13px #0003}
+.category-card:hover{border-color:#4b805a;background:#17231b}
+.category-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#1c3022;border:1px solid #31543a;font-size:20px}
+.category-copy b{font-size:12px}
+.category-copy small{font-size:10px;line-height:1.25}
+.category-copy em{color:var(--green);font-size:9px}
+.section-bar{margin:8px 0 13px}
+.section-title{font-size:17px}
+.back-home{background:var(--panel2);border-color:var(--line);color:var(--green)}
+.workspace{background:#050806ed}
+.modal{background:var(--panel);border-color:var(--line)}
+.field{background:#090e0b;border-color:var(--line)}
+.secondary{background:var(--panel2);border-color:#34453a}
+.result{background:#0b130e;border-color:#284432;color:var(--green)}
+.afy-channel{background:linear-gradient(135deg,#12351e,#102016);border-color:#287b45}
+@media(max-width:700px){
+ .shell{padding:12px 12px 22px}
+ .top{margin-bottom:12px}
+ .brand-logo{width:100px;height:46px}
+ .brand b{font-size:12px;letter-spacing:1px}
+ .brand small{font-size:9px;letter-spacing:1.2px}
+ .hero{padding:14px 15px;margin-bottom:12px}
+ .hero h1{font-size:22px}
+ .hero p{font-size:11px}
+ .search{margin-bottom:14px}
+ .quick-grid,.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .tile,.quick-tile{min-height:94px;padding:10px 4px 8px;border-radius:13px}
+ .tile .ico,.quick-tile .ico{width:37px;height:37px;margin-bottom:7px;border-radius:11px;font-size:20px}
+ .tile b,.quick-tile b{font-size:10px;line-height:1.2}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .category-card{min-height:80px;padding:10px 9px;gap:9px}
+ .category-icon{width:35px;height:35px;flex-basis:35px;font-size:18px}
+ .category-copy b{font-size:11px}
+ .category-copy small{font-size:9px}
+ .category-copy em{font-size:9px}
+ .view-heading{margin:10px 2px}
+ .view-heading h2{font-size:15px}
+ .section-title{font-size:16px}
 }
+@media(max-width:360px){.quick-grid,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-grid{grid-template-columns:1fr}}
+@media(min-width:900px){.quick-grid,.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
