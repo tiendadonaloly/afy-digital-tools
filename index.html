@@ -919,13 +919,9 @@ if(id==='ai'){
    setState('loading','Preparando la descarga de Qwen…');
    const lib=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0');
    const create=opts=>lib.pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{dtype:'q4',...opts,progress_callback:info=>{if(info.status==='progress_total'){showDownload(info.progress,info.loaded,info.total,'Descarga total del modelo')}else if(info.status==='progress'){showDownload(info.progress,info.loaded,info.total,info.file||'Descargando archivo')}else if(info.status==='download'||info.status==='initiate'){downloadLabel.textContent='Descargando archivos de AFY IA…';downloadFile.textContent=info.file||'Preparando archivo'}else if(info.status==='ready'){finishDownload()}}});
-   let model;
-   if(navigator.gpu){
-    try{model=await create({device:'webgpu'})}
-    catch(err){setState('loading','Cambiando al modo compatible del teléfono…');model=await create({})}
-   }else{
-    model=await create({});
-   }
+   // En móviles se usa WASM para evitar picos de memoria y fallos del backend WebGPU.
+   // No se intenta cargar un segundo modelo si el backend gráfico falla.
+   const model=await create({device:'wasm'});
    runtime={model,TextStreamer:lib.TextStreamer};
    finishDownload();
    return runtime;
@@ -939,14 +935,19 @@ if(id==='ai'){
    setState('loading','Descargando y preparando el modelo…');
    const ai=await load();
    setState('ready','IA local · funcionando en este dispositivo');
-   const msgs=[system,...conversation.slice(-10)];
-   const streamer=new ai.TextStreamer(ai.model.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:token=>{output.textContent+=token;body.scrollTop=body.scrollHeight}});
-   await ai.model(msgs,{max_new_tokens:220,temperature:.65,do_sample:true,repetition_penalty:1.08,streamer});
+   // Contexto corto y acotado: evita que el historial crezca en cada consulta.
+   const context=conversation.slice(-4).map(m=>({role:m.role,content:m.content.slice(-1800)}));
+   const msgs=[system,...context];
+   let pendingText='',frameQueued=false;
+   const flushText=()=>{if(pendingText){output.textContent+=pendingText;pendingText='';body.scrollTop=body.scrollHeight}frameQueued=false};
+   const streamer=new ai.TextStreamer(ai.model.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:token=>{pendingText+=token;if(!frameQueued){frameQueued=true;requestAnimationFrame(flushText)}}});
+   await ai.model(msgs,{max_new_tokens:96,do_sample:false,num_beams:1,repetition_penalty:1.08,streamer});
+   if(frameQueued||pendingText)flushText();
    const answer=output.textContent.trim()||'No pude generar una respuesta. Inténtalo de nuevo.';
    conversation.push({role:'assistant',content:answer});save()
   }catch(err){
    downloadBox.classList.remove('show');
-   reply.remove();const warning=document.createElement('div');warning.className='afy-chat-error';warning.textContent='No se pudo cargar la IA. Comprueba tu conexión, el espacio disponible y la memoria del teléfono. La descarga inicial consume aproximadamente 786 MB por el archivo principal, más archivos auxiliares.';body.appendChild(warning);setState('','IA sin cargar · revisa conexión o memoria')
+   reply.remove();const warning=document.createElement('div');warning.className='afy-chat-error';warning.textContent='AFY IA no pudo completar esta respuesta. Si el navegador se cierra, no vuelvas a descargar el modelo todavía: puede ser un límite de memoria del teléfono. Cierra otras pestañas y vuelve a abrir AFY IA. Si el problema continúa, será necesario reducir aún más el modelo.';body.appendChild(warning);setState('','IA sin cargar · revisa conexión o memoria')
   }finally{busy=false;send.disabled=false;input.disabled=false;input.focus();body.scrollTop=body.scrollHeight}
  };
  form.onsubmit=e=>{
