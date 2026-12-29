@@ -1,5 +1,5 @@
-const CACHE='afy-digital-tools-v37';
-const FILES=['./','./index.html','./manifest.json','./icons/icon.svg'];
+const CACHE='afy-digital-tools-v38';
+const FILES=['./','./index.html','./manifest.json','./icons/icon.svg','./data/who_bmi_0_5.tsv','./data/who_bmi_5_19.tsv'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('afy-digital-tools-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{
