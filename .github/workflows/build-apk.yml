@@ -54,7 +54,7 @@ jobs:
               marker = '    <application'
               if marker not in s:
                   raise SystemExit('No se encontró la etiqueta application del manifiesto Android.')
-              s = s.replace(marker, "\\n".join(missing) + "\\n" + marker, 1)
+              s = s.replace(marker, "\n".join(missing) + "\n" + marker, 1)
               p.write_text(s)
           print('Permisos de ubicación, cámara, micrófono y notificaciones configurados.')
           PY
