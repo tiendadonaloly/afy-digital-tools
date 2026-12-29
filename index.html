@@ -1138,8 +1138,24 @@ if(id==='backup'){
         if(e&&e.name==='AbortError'){$('#bkStatus').textContent='Guardado cancelado. No se registró una copia nueva y tus datos siguen intactos.';return}
       }
     }
-    downloadBlob(blob,filename);
-    $('#bkStatus').textContent='Se inició la descarga del archivo. Abre Descargas y comprueba que el archivo JSON esté presente. Este navegador no permite confirmar desde la página que terminó de guardarlo; por eso no se actualiza la fecha de copia confirmada.';
+    if(navigator.share&&typeof File!=='undefined'){
+      try{
+        const backupFile=new File([blob],filename,{type:'application/json'});
+        if(!navigator.canShare||navigator.canShare({files:[backupFile]})){
+          await navigator.share({files:[backupFile],title:'Copia de seguridad AFY',text:'Guarda este archivo en Archivos o en una ubicación segura.'});
+          $('#bkStatus').textContent='Se abrió el menú para guardar o compartir la copia. Elige Archivos/Files para conservar el archivo en el teléfono.';
+          return;
+        }
+      }catch(e){
+        if(e&&e.name==='AbortError'){$('#bkStatus').textContent='Operación cancelada. No se registró una copia nueva y tus datos siguen intactos.';return}
+      }
+    }
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download=filename;link.textContent='Descargar archivo de copia de seguridad';link.style.display='inline-block';link.style.marginTop='10px';link.style.fontWeight='700';
+    $('#bkStatus').textContent='Si la descarga automática no aparece, toca este enlace para descargar el archivo: ';
+    $('#bkStatus').append(link);
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
   }catch(e){$('#bkStatus').textContent='No se pudo crear la copia: '+(e.message||'error desconocido')}finally{button.disabled=false}};
   $('#bkImport').onclick=()=>{const f=$('#bkFile').files[0];if(!f)return alert('Selecciona primero el archivo de copia.');if(f.size>100*1024*1024)return alert('El archivo supera 100 MB.');
     const reader=new FileReader();
