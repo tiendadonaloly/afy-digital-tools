@@ -875,7 +875,7 @@ if(id==='ai'){
  panel(title,`<section class="afy-chat" aria-label="Chat AFY IA"><header class="afy-chat-top"><div class="afy-chat-identity"><span class="afy-chat-mark">✦</span><div><strong>AFY IA</strong><small>Asistente inteligente privado</small></div></div><button type="button" class="afy-chat-new" id="afyChatNew">＋ Nuevo chat</button></header><div class="afy-chat-state" id="afyChatState"><span class="afy-chat-state-dot"></span><span id="afyChatStateText">IA local · preparada</span></div><div class="afy-chat-body" id="afyChatBody"><div class="afy-chat-welcome" id="afyChatWelcome"><div class="afy-chat-orbit">✦</div><h2>¿En qué puedo ayudarte?</h2><p>Pregunta, redacta, resume, aprende y desarrolla tus ideas.</p><div class="afy-chat-suggestions"><button type="button" class="afy-chat-suggestion" data-prompt="Ayúdame a redactar un texto claro y profesional."><span>✍️</span><b>Redactar un texto</b><small>Mensajes y documentos</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Explícame este tema de forma sencilla y con ejemplos."><span>🧠</span><b>Explicar un tema</b><small>Ideas paso a paso</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Resume esta información y destaca los puntos importantes: "><span>📄</span><b>Hacer un resumen</b><small>Puntos importantes</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Dame ideas creativas y prácticas para organizar un proyecto."><span>💡</span><b>Generar ideas</b><small>Proyectos y tareas</small></button></div></div></div><form class="afy-chat-composer" id="afyChatForm"><textarea id="afyChatInput" rows="1" maxlength="4000" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje"></textarea><button type="submit" id="afyChatSend" aria-label="Enviar mensaje">➤</button></form><div class="afy-chat-foot"><span>✧ Diseñado por AFY</span><span>Guardado en este dispositivo</span></div></section>`);
  const body=$('#afyChatBody'),input=$('#afyChatInput'),form=$('#afyChatForm'),send=$('#afyChatSend'),state=$('#afyChatState'),stateText=$('#afyChatStateText');
  const key='afy_ia_local_conversation_v1',system={role:'system',content:'Eres AFY IA, un asistente útil, claro y respetuoso. Responde en español salvo que el usuario pida otro idioma. Sé preciso, explica con ejemplos cuando ayude y reconoce cuando no sabes algo. No inventes datos.'};
- let conversation=[],runtime=null,loading=null,busy=false,downloadAccepted=false;
+ let conversation=[],runtime=null,loading=null,busy=false,downloadAccepted=localStorage.getItem('afy_ia_qwen_download_confirmed_v1')==='1';
  const escapeText=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const setState=(mode,label)=>{state.className='afy-chat-state '+mode;stateText.textContent=label};
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(conversation.slice(-24)))}catch(e){}};
@@ -906,11 +906,6 @@ if(id==='ai'){
  };
  const sendMessage=async value=>{
   if(busy||!value.trim())return;
-  if(!runtime&&!downloadAccepted){
-   const accepted=confirm('AFY IA necesita descargar Qwen2.5-0.5B-Instruct para funcionar en este teléfono. El archivo principal pesa 786 MB y se descargarán además archivos auxiliares, por lo que el consumo total será algo mayor. Con tu paquete de 1 GB podrías gastar casi todos tus datos. Se recomienda usar Wi-Fi. ¿Quieres continuar con la descarga?');
-   if(!accepted){setState('','Descarga pendiente · puedes continuar cuando tengas Wi-Fi');return}
-   downloadAccepted=true;
-  }
   busy=true;send.disabled=true;input.disabled=true;$('#afyChatWelcome')?.remove();add('user',value);conversation.push({role:'user',content:value});save();const reply=add('assistant','');const output=reply.querySelector('p');
   try{
    setState('loading','Descargando y preparando el modelo…');
@@ -925,7 +920,15 @@ if(id==='ai'){
    reply.remove();const warning=document.createElement('div');warning.className='afy-chat-error';warning.textContent='No se pudo cargar la IA. Comprueba tu conexión, el espacio disponible y la memoria del teléfono. La descarga inicial consume aproximadamente 786 MB por el archivo principal, más archivos auxiliares.';body.appendChild(warning);setState('','IA sin cargar · revisa conexión o memoria')
   }finally{busy=false;send.disabled=false;input.disabled=false;input.focus();body.scrollTop=body.scrollHeight}
  };
- form.onsubmit=e=>{e.preventDefault();const value=input.value.trim();if(value){input.value='';sendMessage(value)}};
+ form.onsubmit=e=>{
+  e.preventDefault();const value=input.value.trim();if(!value)return;
+  if(!downloadAccepted){
+   const accepted=confirm('AFY IA necesita descargar Qwen2.5-0.5B-Instruct para funcionar en este teléfono. El archivo principal pesa 786 MB y se descargarán además archivos auxiliares, por lo que el consumo total será algo mayor. Con tu paquete de 1 GB podrías gastar casi todos tus datos. Se recomienda usar Wi-Fi. ¿Quieres continuar con la descarga?');
+   if(!accepted){setState('','Descarga pendiente · puedes continuar cuando tengas Wi-Fi');return}
+   downloadAccepted=true;try{localStorage.setItem('afy_ia_qwen_download_confirmed_v1','1')}catch(e){}
+  }
+  input.value='';sendMessage(value)
+ };
  setState('','IA local · descarga inicial pendiente');return
  }
  if(id==='gpsspeed'){
