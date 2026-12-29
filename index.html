@@ -771,6 +771,49 @@ quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .gps-controls #gpsUnit{grid-column:1/-1}
 .gps-status{margin:12px 0;padding:12px 14px;border:1px solid #304638;border-radius:12px;background:#101912;color:#b9cbbb;font-size:12px;line-height:1.5}
 @media(max-width:390px){.net-gauges{gap:7px}.net-gauge-card{padding:10px 4px;border-radius:15px}.net-gauge-svg{max-width:175px}.primary-gauge .net-gauge-svg{max-width:310px}.net-gauge-label{font-size:8px}.net-gauge-readout{top:65%}.net-gauge-value{font-size:23px}.primary-gauge .net-gauge-value{font-size:39px}.net-explainer{gap:5px}.net-explainer>div{padding:9px 4px}.net-explainer span{font-size:9px}.gps-main{padding:16px 8px 9px}.gps-gauge{max-width:330px}.gps-digital{font-size:54px}.gps-controls{gap:7px}}
+
+/* Notas rápidas: editor y biblioteca */
+.notes-app{padding:3px 0 8px}
+.notes-welcome{display:flex;align-items:center;gap:14px;padding:17px 16px;margin:8px 0 13px;border:1px solid #35533d;border-radius:19px;background:radial-gradient(circle at 8% 10%,#24432d 0,#17281c 45%,#101811 100%);box-shadow:inset 0 1px #ffffff0c,0 12px 26px #0003}
+.notes-welcome-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:1px solid #52775a;border-radius:15px;background:linear-gradient(145deg,#294c32,#14231a);color:#a4f2b2;font-size:25px;box-shadow:0 5px 15px #0004}
+.notes-eyebrow{display:block;color:#8fc99a;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.notes-welcome h4,.notes-library-head h4{margin:4px 0 3px;color:#f0fff2;font-size:17px;font-weight:850;letter-spacing:-.3px}
+.notes-welcome p{margin:0;color:#a9bcae;font-size:11px;line-height:1.5}
+.notes-editor{padding:16px;border:1px solid #344b39;border-radius:18px;background:linear-gradient(145deg,#151f18,#0d140f);box-shadow:0 10px 24px #0003}
+.notes-label{display:block;margin:2px 0 7px;color:#a7b9aa;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.notes-title-input,.notes-body-input{width:100%;box-sizing:border-box;border:1px solid #344a39!important;border-radius:12px!important;background:#0b120d!important;color:#f1fff3!important;box-shadow:inset 0 1px 4px #0004}
+.notes-title-input{min-height:45px;margin-bottom:14px;font-size:14px!important;font-weight:750}
+.notes-body-input{min-height:125px;resize:vertical;font-size:13px!important;line-height:1.65}
+.notes-title-input:focus,.notes-body-input:focus,.notes-search-wrap input:focus{outline:2px solid #4d8959;outline-offset:1px}
+.notes-title-input::placeholder,.notes-body-input::placeholder,.notes-search-wrap input::placeholder{color:#738579}
+.notes-editor-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.notes-local-hint{color:#829889;font-size:10px}
+.notes-local-hint span{color:#7ce596;margin-right:5px;text-shadow:0 0 8px #7ce59688}
+.notes-actions{display:flex;gap:7px;align-items:center}
+.notes-actions button{min-height:40px;padding:9px 13px;border-radius:11px;font-size:11px;font-weight:800}
+.notes-actions #save span{font-size:15px;margin-right:3px}
+.notes-library-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 2px 10px}
+.notes-library-head h4{font-size:16px;margin-bottom:0}
+.notes-count{padding:5px 9px;border:1px solid #34523c;border-radius:20px;background:#142219;color:#a7eeb5;font-size:10px;font-weight:800;white-space:nowrap}
+.notes-search-wrap{display:flex;align-items:center;gap:9px;margin-bottom:10px;padding:0 12px;border:1px solid #304638;border-radius:12px;background:#0d1510;color:#8eeaa1}
+.notes-search-wrap>span{font-size:21px;line-height:1}
+.notes-search-wrap input{width:100%;min-width:0;height:42px;border:0;outline:0;background:transparent;color:#edf8ef;font:inherit;font-size:12px}
+.notes-list{display:grid;gap:9px}
+.notes-card{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:13px;border:1px solid #304638;border-radius:15px;background:linear-gradient(135deg,#152119,#0d140f);box-shadow:0 7px 17px #0003;transition:border-color .18s,transform .18s}
+.notes-card:active{transform:scale(.995)}
+.notes-card-mark{flex:0 0 31px;width:31px;height:31px;display:grid;place-items:center;border:1px solid #35583d;border-radius:10px;background:#1a3020;color:#9becaa;font-size:15px}
+.notes-card-content{flex:1;min-width:0}
+.notes-card-content h5{margin:1px 0 5px;color:#effff2;font-size:13px;font-weight:850;overflow-wrap:anywhere}
+.notes-card-content p{margin:0;color:#a8b9ac;font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:120px;overflow:hidden}
+.notes-card-actions{display:flex;gap:5px;flex:0 0 auto}
+.notes-icon-btn{width:31px;height:31px;display:grid;place-items:center;border:1px solid #3a5841;border-radius:9px;background:#111c14;color:#bce8c4;font-size:15px}
+.notes-icon-btn.delete{color:#d8a3a3;border-color:#604044;background:#211416;font-size:20px}
+.notes-empty{display:grid;justify-items:center;gap:5px;padding:25px 16px;border:1px dashed #3a5140;border-radius:15px;background:#101812;text-align:center}
+.notes-empty>span{color:#8fe9a1;font-size:25px}
+.notes-empty b{color:#e8f7eb;font-size:12px}
+.notes-empty p{max-width:260px;margin:0;color:#8fa394;font-size:10px;line-height:1.5}
+@media(max-width:390px){.notes-welcome{padding:14px 12px;gap:11px}.notes-welcome-icon{width:42px;height:42px;flex-basis:42px}.notes-editor{padding:12px}.notes-editor-footer{align-items:flex-start;flex-direction:column}.notes-actions{width:100%}.notes-actions button{flex:1}.notes-card{padding:10px;gap:8px}.notes-card-actions{gap:4px}.notes-icon-btn{width:29px;height:29px}}
+
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -905,14 +948,15 @@ if(id==='imcguide'){
  return
 }
 if(id==='notes'){
- panel(title,'<div class="biz-panel"><h4 id="noteFormTitle">Crear una nota</h4>'+input('noteTitle','Título de la nota','text','Escribe un título')+'<label for="noteBody">Contenido</label><textarea class="field" id="noteBody" placeholder="Escribe aquí tu nota…" rows="5"></textarea><div class="actions"><button class="primary" id="save">Guardar nota</button><button class="secondary" id="cancelEdit" hidden>Cancelar edición</button></div></div><div class="biz-panel"><h4>Notas guardadas</h4><div id="saved"></div></div>');
- let a=readArray('afyNotes'),editing=-1;
+ panel(title,'<div class="notes-app"><div class="notes-welcome"><div class="notes-welcome-icon">✎</div><div><span class="notes-eyebrow">TU ESPACIO PERSONAL</span><h4 id="noteFormTitle">Captura una idea</h4><p>Guarda pensamientos, apuntes y recordatorios importantes.</p></div></div><div class="notes-editor"><label class="notes-label" for="noteTitle">TÍTULO</label><input class="field notes-title-input" id="noteTitle" type="text" placeholder="Ponle un título a tu nota"><label class="notes-label" for="noteBody">TU NOTA</label><textarea class="field notes-body-input" id="noteBody" placeholder="Escribe aquí todo lo que quieras recordar…" rows="5"></textarea><div class="notes-editor-footer"><span class="notes-local-hint"><span>●</span> Se guarda en este dispositivo</span><div class="notes-actions"><button class="secondary" id="cancelEdit" hidden>Cancelar</button><button class="primary" id="save"><span>＋</span> Guardar nota</button></div></div></div><div class="notes-library-head"><div><span class="notes-eyebrow">TU COLECCIÓN</span><h4>Notas guardadas</h4></div><span class="notes-count" id="noteCount">0 notas</span></div><div class="notes-search-wrap"><span>⌕</span><input id="notesSearch" type="search" placeholder="Buscar entre tus notas…" aria-label="Buscar notas"></div><div class="notes-list" id="saved"></div></div>');
+ let a=readArray('afyNotes'),editing=-1,query='';
  const persist=()=>{try{localStorage.setItem('afyNotes',JSON.stringify(a));return true}catch(e){alert('No se pudo guardar. Tus notas anteriores se conservaron.');return false}};
- const show=()=>$('#saved').innerHTML=a.length?a.map((n,i)=>'<article class="biz-row"><b>'+esc(n.t||'Sin título')+'</b><p style="white-space:pre-wrap">'+esc(n.b||'')+'</p><div class="actions"><button class="secondary" data-edit="'+i+'">Editar</button><button class="secondary" data-del="'+i+'">Eliminar</button></div></article>').join(''):'<p class="muted">Todavía no has guardado notas.</p>';
- const reset=()=>{editing=-1;$('#noteTitle').value='';$('#noteBody').value='';$('#noteFormTitle').textContent='Crear una nota';$('#save').textContent='Guardar nota';$('#cancelEdit').hidden=true};
+ const show=()=>{const filtered=a.map((n,i)=>({n,i})).filter(({n})=>(String(n.t||'')+' '+String(n.b||'')).toLowerCase().includes(query));$('#noteCount').textContent=a.length+' '+(a.length===1?'nota':'notas');$('#saved').innerHTML=filtered.length?filtered.map(({n,i})=>'<article class="notes-card"><div class="notes-card-mark">✎</div><div class="notes-card-content"><h5>'+esc(n.t||'Sin título')+'</h5><p>'+esc(n.b||'')+'</p></div><div class="notes-card-actions"><button class="notes-icon-btn" data-edit="'+i+'" aria-label="Editar nota" title="Editar">✎</button><button class="notes-icon-btn delete" data-del="'+i+'" aria-label="Eliminar nota" title="Eliminar">×</button></div></article>').join(''):query?'<div class="notes-empty"><span>⌕</span><b>No encontramos esa nota</b><p>Prueba con otro título o palabra.</p></div>': '<div class="notes-empty"><span>✧</span><b>Tu espacio está listo</b><p>Cuando guardes una nota, aparecerá aquí para que puedas consultarla y editarla.</p></div>'};
+ const reset=()=>{editing=-1;$('#noteTitle').value='';$('#noteBody').value='';$('#noteFormTitle').textContent='Captura una idea';$('#save').innerHTML='<span>＋</span> Guardar nota';$('#cancelEdit').hidden=true};
  $('#save').onclick=()=>{let t=$('#noteTitle').value.trim(),b=$('#noteBody').value;if(!t&&!b.trim())return alert('Escribe un título o contenido.');let old=editing<0?null:{...a[editing]},next={t:t||'Sin título',b};if(editing<0)a.unshift(next);else a[editing]=next;if(!persist()){if(editing<0)a.shift();else a[editing]=old;return}reset();show()};
  $('#cancelEdit').onclick=reset;
- $('#saved').onclick=e=>{let edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');if(edit){editing=Number(edit.dataset.edit);let n=a[editing];$('#noteTitle').value=n.t||'';$('#noteBody').value=n.b||'';$('#noteFormTitle').textContent='Editar nota';$('#save').textContent='Guardar cambios';$('#cancelEdit').hidden=false;return}if(del){let i=Number(del.dataset.del);if(!confirm('¿Eliminar esta nota guardada? Esta acción no se puede deshacer.'))return;let removed=a.splice(i,1)[0];if(!persist()){a.splice(i,0,removed);return}if(editing===i)reset();show()}};
+ $('#notesSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();show()};
+ $('#saved').onclick=e=>{let edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');if(edit){editing=Number(edit.dataset.edit);let n=a[editing];$('#noteTitle').value=n.t||'';$('#noteBody').value=n.b||'';$('#noteFormTitle').textContent='Edita tu nota';$('#save').innerHTML='<span>✓</span> Guardar cambios';$('#cancelEdit').hidden=false;$('#noteTitle').focus();return}if(del){let i=Number(del.dataset.del);if(!confirm('¿Eliminar esta nota guardada? Esta acción no se puede deshacer.'))return;let removed=a.splice(i,1)[0];if(!persist()){a.splice(i,0,removed);return}if(editing===i)reset();show()}};
  show();return
 }
 if(id==='tasks'){
