@@ -875,7 +875,7 @@ if(id==='ai'){
  panel(title,`<section class="afy-chat" aria-label="Chat AFY IA"><header class="afy-chat-top"><div class="afy-chat-identity"><span class="afy-chat-mark">✦</span><div><strong>AFY IA</strong><small>Asistente inteligente privado</small></div></div><button type="button" class="afy-chat-new" id="afyChatNew">＋ Nuevo chat</button></header><div class="afy-chat-state" id="afyChatState"><span class="afy-chat-state-dot"></span><span id="afyChatStateText">IA local · preparada</span></div><div class="afy-chat-body" id="afyChatBody"><div class="afy-chat-welcome" id="afyChatWelcome"><div class="afy-chat-orbit">✦</div><h2>¿En qué puedo ayudarte?</h2><p>Pregunta, redacta, resume, aprende y desarrolla tus ideas.</p><div class="afy-chat-suggestions"><button type="button" class="afy-chat-suggestion" data-prompt="Ayúdame a redactar un texto claro y profesional."><span>✍️</span><b>Redactar un texto</b><small>Mensajes y documentos</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Explícame este tema de forma sencilla y con ejemplos."><span>🧠</span><b>Explicar un tema</b><small>Ideas paso a paso</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Resume esta información y destaca los puntos importantes: "><span>📄</span><b>Hacer un resumen</b><small>Puntos importantes</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Dame ideas creativas y prácticas para organizar un proyecto."><span>💡</span><b>Generar ideas</b><small>Proyectos y tareas</small></button></div></div></div><form class="afy-chat-composer" id="afyChatForm"><textarea id="afyChatInput" rows="1" maxlength="4000" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje"></textarea><button type="submit" id="afyChatSend" aria-label="Enviar mensaje">➤</button></form><div class="afy-chat-foot"><span>✧ Diseñado por AFY</span><span>Guardado en este dispositivo</span></div></section>`);
  const body=$('#afyChatBody'),input=$('#afyChatInput'),form=$('#afyChatForm'),send=$('#afyChatSend'),state=$('#afyChatState'),stateText=$('#afyChatStateText');
  const key='afy_ia_local_conversation_v1',system={role:'system',content:'Eres AFY IA, un asistente útil, claro y respetuoso. Responde en español salvo que el usuario pida otro idioma. Sé preciso, explica con ejemplos cuando ayude y reconoce cuando no sabes algo. No inventes datos.'};
- let conversation=[],generator=null,loading=null,busy=false;
+ let conversation=[],runtime=null,loading=null,busy=false,downloadAccepted=false;
  const escapeText=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const setState=(mode,label)=>{state.className='afy-chat-state '+mode;stateText.textContent=label};
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(conversation.slice(-24)))}catch(e){}};
@@ -883,12 +883,50 @@ if(id==='ai'){
  const welcome=()=>{body.innerHTML='<div class="afy-chat-welcome" id="afyChatWelcome"><div class="afy-chat-orbit">✦</div><h2>¿En qué puedo ayudarte?</h2><p>Pregunta, redacta, resume, aprende y desarrolla tus ideas.</p><div class="afy-chat-suggestions"><button type="button" class="afy-chat-suggestion" data-prompt="Ayúdame a redactar un texto claro y profesional."><span>✍️</span><b>Redactar un texto</b><small>Mensajes y documentos</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Explícame este tema de forma sencilla y con ejemplos."><span>🧠</span><b>Explicar un tema</b><small>Ideas paso a paso</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Resume esta información y destaca los puntos importantes: "><span>📄</span><b>Hacer un resumen</b><small>Puntos importantes</small></button><button type="button" class="afy-chat-suggestion" data-prompt="Dame ideas creativas y prácticas para organizar un proyecto."><span>💡</span><b>Generar ideas</b><small>Proyectos y tareas</small></button></div></div>'};
  try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))conversation=saved.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string').slice(-24)}catch(e){}
  if(conversation.length){welcome();conversation.forEach(m=>add(m.role,m.content))}
- $('#afyChatNew').onclick=()=>{conversation=[];save();welcome();setState(generator?'ready':'','IA local · chat nuevo');input.value='';input.focus()};
+ $('#afyChatNew').onclick=()=>{conversation=[];save();welcome();setState(runtime?'ready':'','IA local · chat nuevo');input.value='';input.focus()};
  body.onclick=e=>{const b=e.target.closest('[data-prompt]');if(b){input.value=b.dataset.prompt;input.focus()}};
- const load=async()=>{if(generator)return generator;if(loading)return loading;loading=(async()=>{setState('loading','Cargando modelo IA por primera vez…');const lib=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0');const device=navigator.gpu?'webgpu':'wasm';try{generator=await lib.pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{dtype:'q4',device})}catch(err){if(device!=='webgpu')throw err;setState('loading','Activando modo compatible…');generator=await lib.pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{dtype:'q4'})}return {model:generator,TextStreamer:lib.TextStreamer}})();try{return await loading}catch(e){loading=null;throw e}};
- const sendMessage=async value=>{if(busy||!value.trim())return;busy=true;send.disabled=true;input.disabled=true;$('#afyChatWelcome')?.remove();add('user',value);conversation.push({role:'user',content:value});save();const reply=add('assistant','');const output=reply.querySelector('p');try{setState('loading','Preparando tu respuesta…');const lib=await load();setState('ready','IA local · funcionando en este dispositivo');const msgs=[system,...conversation.slice(-10)];const streamer=new lib.TextStreamer(lib.model.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:token=>{output.textContent+=token;body.scrollTop=body.scrollHeight}});await lib.model(msgs,{max_new_tokens:220,temperature:.65,do_sample:true,repetition_penalty:1.08,streamer});const answer=output.textContent.trim()||'No pude generar una respuesta. Inténtalo de nuevo.';conversation.push({role:'assistant',content:answer});save()}catch(err){reply.remove();const warning=document.createElement('div');warning.className='afy-chat-error';warning.textContent='No se pudo cargar la IA. Comprueba tu conexión e inténtalo otra vez. La primera carga descarga un modelo de IA y puede tardar y consumir datos; también necesita memoria disponible en el teléfono.';body.appendChild(warning);setState('','IA sin cargar · revisa conexión o memoria')}finally{busy=false;send.disabled=false;input.disabled=false;input.focus();body.scrollTop=body.scrollHeight}};
+ const load=async()=>{
+  if(runtime)return runtime;
+  if(loading)return loading;
+  loading=(async()=>{
+   setState('loading','Preparando la descarga de Qwen…');
+   const lib=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0');
+   const create=opts=>lib.pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{dtype:'q4',...opts});
+   let model;
+   if(navigator.gpu){
+    try{model=await create({device:'webgpu'})}
+    catch(err){setState('loading','Cambiando al modo compatible del teléfono…');model=await create({})}
+   }else{
+    model=await create({});
+   }
+   runtime={model,TextStreamer:lib.TextStreamer};
+   return runtime;
+  })();
+  try{return await loading}catch(e){loading=null;throw e}
+ };
+ const sendMessage=async value=>{
+  if(busy||!value.trim())return;
+  if(!runtime&&!downloadAccepted){
+   const accepted=confirm('AFY IA necesita descargar Qwen2.5-0.5B-Instruct para funcionar en este teléfono. El archivo principal pesa 786 MB y se descargarán además archivos auxiliares, por lo que el consumo total será algo mayor. Con tu paquete de 1 GB podrías gastar casi todos tus datos. Se recomienda usar Wi-Fi. ¿Quieres continuar con la descarga?');
+   if(!accepted){setState('','Descarga pendiente · puedes continuar cuando tengas Wi-Fi');return}
+   downloadAccepted=true;
+  }
+  busy=true;send.disabled=true;input.disabled=true;$('#afyChatWelcome')?.remove();add('user',value);conversation.push({role:'user',content:value});save();const reply=add('assistant','');const output=reply.querySelector('p');
+  try{
+   setState('loading','Descargando y preparando el modelo…');
+   const ai=await load();
+   setState('ready','IA local · funcionando en este dispositivo');
+   const msgs=[system,...conversation.slice(-10)];
+   const streamer=new ai.TextStreamer(ai.model.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:token=>{output.textContent+=token;body.scrollTop=body.scrollHeight}});
+   await ai.model(msgs,{max_new_tokens:220,temperature:.65,do_sample:true,repetition_penalty:1.08,streamer});
+   const answer=output.textContent.trim()||'No pude generar una respuesta. Inténtalo de nuevo.';
+   conversation.push({role:'assistant',content:answer});save()
+  }catch(err){
+   reply.remove();const warning=document.createElement('div');warning.className='afy-chat-error';warning.textContent='No se pudo cargar la IA. Comprueba tu conexión, el espacio disponible y la memoria del teléfono. La descarga inicial consume aproximadamente 786 MB por el archivo principal, más archivos auxiliares.';body.appendChild(warning);setState('','IA sin cargar · revisa conexión o memoria')
+  }finally{busy=false;send.disabled=false;input.disabled=false;input.focus();body.scrollTop=body.scrollHeight}
+ };
  form.onsubmit=e=>{e.preventDefault();const value=input.value.trim();if(value){input.value='';sendMessage(value)}};
- setState('','IA local · se activa al enviar el primer mensaje');return
+ setState('','IA local · descarga inicial pendiente');return
  }
  if(id==='gpsspeed'){
  panel(title,'<div class="gps-dashboard"><div class="gps-dashboard-head"><span class="gps-live-dot"></span><span>INSTRUMENTO GPS</span><span class="gps-live-state" id="gpsLiveState">EN ESPERA</span></div><div class="gps-main"><div class="gps-speed-label">VELOCIDAD ACTUAL</div><div class="gps-digital"><span id="gpsDigital">0.0</span><em id="gpsDigitalUnit">km/h</em></div><svg class="gps-gauge" viewBox="0 0 300 220" role="img" aria-label="Velocímetro GPS analógico"><path class="gauge-track" d="M45 175 A105 105 0 0 1 255 175"/><path class="gauge-progress" id="gpsProgress" d="M45 175 A105 105 0 0 1 255 175"/><g id="gpsTicks"></g><line class="gauge-needle" id="gpsNeedle" x1="150" y1="175" x2="150" y2="82" transform="rotate(270 150 175)"/><circle class="gauge-hub-outer" cx="150" cy="175" r="11"/><circle class="gauge-hub" cx="150" cy="175" r="5"/></svg><div class="gps-dial-caption"><span>0</span><span>120</span><span>240 km/h</span></div></div><div class="gps-stats"><div class="gps-stat"><span>VELOCIDAD MÁXIMA</span><strong id="gpsMax">—</strong></div><div class="gps-stat"><span>PRECISIÓN GPS</span><strong id="gpsAccuracy">—</strong></div></div><div class="gps-controls"><button class="primary" id="gpsStart">Activar GPS</button><button class="secondary" id="gpsStop">Detener</button><button class="secondary" id="gpsUnit">Cambiar a mph</button></div><div class="gps-status" id="gpsStatus">Esperando permiso de ubicación y señal GPS.</div><p class="biz-note">La velocidad depende de la señal GPS y puede variar. Por seguridad, configura y consulta esta herramienta con el dispositivo detenido o por un pasajero.</p></div>');
