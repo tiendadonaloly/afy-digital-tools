@@ -816,6 +816,11 @@ quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 
 
 /* AFY QR / Barcode Scanner */
+.scanner-frame #scanReader{width:100%!important;min-height:270px;background:#080d0a}
+.scanner-frame #scanReader video{width:100%!important;min-height:230px;max-height:360px;object-fit:cover}
+.scanner-frame #scanReader canvas{max-width:100%;height:auto}
+.scanner-frame #scanReader__scan_region{min-height:230px}
+
 .scanner-frame{position:relative;min-height:230px;overflow:hidden;border:1px solid #3b6044;border-radius:16px;background:radial-gradient(circle,#1a2b20,#080d0a);display:grid;place-items:center}
 .scanner-frame video{display:block;width:100%;max-height:360px;min-height:230px;object-fit:cover;transform:scaleX(1)}
 .scanner-frame video[hidden]{display:none}
