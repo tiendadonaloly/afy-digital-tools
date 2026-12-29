@@ -633,6 +633,9 @@ body{background:radial-gradient(ellipse at 75% -10%,#173b25 0,transparent 38%),v
 .imc-measure-card p{margin:4px 0 0;color:#b9c9bd;font-size:10.5px;line-height:1.45}
 @media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{min-height:133px;padding:12px}.imc-info-grid{gap:7px}.imc-info-card{padding:10px}.imc-tip-grid{gap:7px}}
 
+/* Inicio continuo: todas las herramientas en una sola página desplazable. */
+.dashboard,#toolsView,#grid{height:auto;max-height:none;overflow:visible}
+#grid{grid-auto-flow:row;align-content:start}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -643,7 +646,7 @@ body{background:radial-gradient(ellipse at 75% -10%,#173b25 0,transparent 38%),v
 <path fill="#22c55e" d="M267 8h27l-35 36-16-16z"/>
 <text x="180" y="125" fill="#f3f4f6" font-family="Arial, sans-serif" font-size="17" letter-spacing="5" text-anchor="middle">SOLUCIONES DIGITALES</text>
 </svg></div><div><b>AFY DIGITAL TOOLS</b><small>INTELIGENTE · SENCILLO · ÚTIL</small></div></div><button class="install" id="install" hidden>＋ Instalar app</button></header>
-<section class="hero"><div class="eyebrow">TU CENTRO DE HERRAMIENTAS</div><h1>Todo lo útil. En un solo lugar.</h1><p>Todas tus herramientas a la vista. Encuentra la que necesitas y ábrela directamente, sin entrar en categorías.</p></section>
+<section class="hero"><div class="eyebrow">TU CENTRO DE HERRAMIENTAS</div><h1>Todo lo útil. En un solo lugar.</h1><p>Todas las herramientas están aquí, en una sola página. Desliza hacia abajo para recorrerlas y abre la que necesites.</p></section>
 <input id="search" class="search" placeholder="⌕  Buscar una herramienta…" aria-label="Buscar herramientas">
 <div class="dashboard">
 <section id="toolsView"><div class="view-heading"><h2 id="heading">Todas las herramientas</h2><span id="toolCount">23 herramientas</span></div><div class="grid" id="grid"></div></section>
