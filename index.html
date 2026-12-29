@@ -1506,7 +1506,8 @@ if(id==='backup'){
   $('#bkExport').onclick=()=>{const button=$('#bkExport');button.disabled=true;try{
     const createdAt=new Date().toISOString(),data={app:'AFY DIGITAL TOOLS',version:2,createdAt,includesCustomerPhotos:true,data:{}};
     keys().forEach(k=>{const raw=localStorage.getItem(k);try{data.data[k]=JSON.parse(raw)}catch{data.data[k]=raw}});
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),filename='afy-digital-tools-backup-'+localDate()+'.json';
+    const d=new Date(),datePart=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),filename='afy-digital-tools-backup-'+datePart+'.json';
     const url=URL.createObjectURL(blob),link=document.createElement('a');
     link.href=url;link.download=filename;link.textContent='⬇ Descargar copia de seguridad';
     link.style.display='inline-block';link.style.marginTop='12px';link.style.padding='12px 16px';
