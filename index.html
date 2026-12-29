@@ -120,7 +120,7 @@ select.field{appearance:auto}
  .modal-head .close{padding:7px 9px;font-size:11px}
 }
 
- .fav-toggle{position:absolute;right:13px;top:12px;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#0a120d;border:1px solid #385440;color:#aab8ad;font-size:23px;line-height:1;cursor:pointer}.fav-toggle.is-fav{color:#ff6683;border-color:#824052;background:#29131b}.tile{position:relative;padding-right:52px}.fav-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+ 
 /* Calculadora AFY con teclado estilo móvil */
 .calc-box{max-width:430px;margin:0 auto;background:linear-gradient(160deg,#111b14,#080d0a);border:1px solid #294432;border-radius:20px;padding:16px;box-shadow:0 16px 38px #0008}.calc-label{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}.calc-expression{min-height:42px;text-align:right;color:#9eafa3;font-size:20px;overflow-wrap:anywhere;padding-top:20px}.calc-value{min-height:62px;text-align:right;font-size:clamp(34px,9vw,48px);font-weight:750;letter-spacing:-1px;overflow-wrap:anywhere;padding:4px 0 16px;color:#f5fff7}.calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.calc-key{min-height:58px;border:1px solid #26382c;border-radius:14px;background:#1a241d;color:#f3f8f4;font-size:23px;font-weight:650;box-shadow:inset 0 1px #ffffff0b}.calc-key:active{transform:scale(.96);background:#294432}.calc-op{background:#203b29;color:var(--green)}.calc-clear{background:#432323;color:#ffb5a8}.calc-equals{background:var(--green);color:#061109;border-color:var(--green);font-size:27px}.calc-reset{width:100%;margin-top:12px}
 
@@ -554,8 +554,8 @@ body{background:radial-gradient(ellipse at 75% -10%,#173b25 0,transparent 38%),v
 .tile .ico,.quick-tile .ico{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 9px;border-radius:13px;background:#1c3022;border:1px solid #31543a;font-size:23px}
 .tile b,.quick-tile b{display:block;margin:0;color:var(--white);font-size:11px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
 .tile small,.quick-tile small{display:none}
-.fav-toggle{position:absolute;right:6px;top:5px;z-index:2;font-size:15px;color:var(--muted);line-height:1;padding:3px}
-.fav-toggle.is-fav{color:#ff8293}
+
+
 .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .category-card{min-height:84px;padding:12px;border-radius:15px;background:linear-gradient(145deg,#141d17,#0f1511);border-color:var(--line);box-shadow:0 5px 13px #0003}
 .category-card:hover{border-color:#4b805a;background:#17231b}
@@ -583,7 +583,7 @@ body{background:radial-gradient(ellipse at 75% -10%,#173b25 0,transparent 38%),v
  .hero p{font-size:11px}
  .search{margin-bottom:14px}
  .quick-grid,.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
- .tile,.quick-tile{min-height:112px;padding:20px 5px 10px;border-radius:13px}
+ .tile,.quick-tile{min-height:112px;padding:11px 5px 9px;border-radius:13px}
  .tile .ico,.quick-tile .ico{width:39px;height:39px;margin-bottom:7px;border-radius:11px;font-size:21px}
  .tile b,.quick-tile b{font-size:10.5px;line-height:1.2}
  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -607,8 +607,8 @@ body{background:radial-gradient(ellipse at 75% -10%,#173b25 0,transparent 38%),v
 .tile .ico{display:grid;place-items:center;width:42px;height:42px;margin-bottom:5px;border:1px solid #34583e;border-radius:13px;background:linear-gradient(145deg,#203d29,#132319);font-size:22px}
 .tile b{margin:0;font-size:13px;line-height:1.3}
 .tile small{font-size:10.5px;line-height:1.4;color:#9eafa2}
-.tile .fav-toggle{position:absolute;top:13px;right:13px;display:grid;place-items:center;width:27px;height:27px;border:1px solid #314a37;border-radius:9px;background:#0b130e;color:#a5b4a8;font-size:15px}
-.tile .fav-toggle.is-fav{color:#83e69b;border-color:#477e53;background:#183021}
+
+
 .imc-guide-panel{padding:16px}
 .imc-section-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
 .imc-section-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:12px;background:#1d3b27;border:1px solid #3b6946;color:#9df2b0;font-size:20px}
@@ -651,8 +651,8 @@ quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .tile .ico,.quick-tile .ico{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 9px;border-radius:13px;background:#1c3022;border:1px solid #31543a;font-size:23px}
 .tile b,.quick-tile b{display:block;margin:0;color:var(--white);font-size:11px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
 .tile small,.quick-tile small{display:none}
-.fav-toggle{position:absolute;right:6px;top:5px;z-index:2;font-size:15px;color:var(--muted);line-height:1;padding:3px}
-.fav-toggle.is-fav{color:#ff8293}
+
+
 .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .category-card{min-height:84px;padding:12px;border-radius:15px;background:linear-gradient(145deg,#141d17,#0f1511);border-color:var(--line);box-shadow:0 5px 13px #0003}
 .category-card:hover{border-color:#4b805a;background:#17231b}
@@ -683,7 +683,7 @@ quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
  .tile,.quick-tile{min-height:100px;padding:11px 5px 9px;border-radius:13px}
  .tile .ico,.quick-tile .ico{width:37px;height:37px;margin-bottom:7px;border-radius:11px;font-size:20px}
  .tile b,.quick-tile b{font-size:10px;line-height:1.2}
- .tile .fav-toggle{top:7px;right:7px;width:24px;height:24px;border-radius:8px;font-size:14px}
+ 
  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .category-card{min-height:80px;padding:10px 9px;gap:9px}
  .category-icon{width:35px;height:35px;flex-basis:35px;font-size:18px}
@@ -716,8 +716,8 @@ quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 const tools=[
 ['notes','📝','Notas rápidas','Guarda ideas y recordatorios.','organiza'],['tasks','☑️','Lista de tareas','Organiza pendientes y márcalos al terminar.','organiza'],['events','📅','Eventos y fechas','Calcula cuánto falta para una fecha.','organiza'],['calc','🧮','Calculadora','Operaciones matemáticas básicas.','calcula'],['percent','％','Porcentajes','Calcula porcentajes, descuentos e incrementos.','calcula'],['age','🎂','Calculadora de edad','Calcula la edad a partir de una fecha de nacimiento.','calcula'],['cashcount','💵','Contador de dinero','Cuenta billetes cubanos y calcula el total.','dinero'],['currency','💱','Conversor de monedas','Consulta tasas de elTOQUE o referencias internacionales.','dinero'],['timer','⏱️','Temporizador','Cuenta atrás sencilla.','util'],['units','📏','Conversor de unidades','Convierte kilómetros, metros y centímetros.','util'],['whatsapp','💬','Enlace de WhatsApp','Crea enlaces directos a conversaciones de WhatsApp con mensajes personalizados. Ideal para negocios, ventas y atención al cliente.','util'],['stopwatch','⏲️','Cronómetro','Mide el tiempo transcurrido.','util'],['qr','▦','Generador QR','Crea códigos QR desde un texto o enlace.','util'],['weather','🌤️','Clima actual','Consulta el tiempo con datos públicos.','online'],['calendar','🗓️','Calendario','Consulta el calendario de un mes.','organiza'],['customers','👥','Clientes','Directorio local de clientes y contactos.','organiza'],['labels','🏷️','Etiquetas de productos','Crea e imprime etiquetas con productos guardados o datos manuales.','dinero'],['backup','💾','Respaldo y restauración','Guarda una copia de tus datos y restaura tus registros.','organiza'],['gpsspeed','📍','Velocímetro GPS','Consulta velocidad GPS y precisión de señal.','util'],['netspeed','📶','Velocidad de red','Mide descarga, subida y latencia.','online'],['compass','🧭','Brújula','Consulta rumbo y puntos cardinales.','util'],['timezone','🌐','Zonas horarias','Compara la hora actual de distintas ciudades.','util'],['imcguide','ⓘ','Guía del IMC','Calculadora de IMC con referencias de crecimiento OMS desde el nacimiento y criterios generales para adultos.','util'],]
 let category='all',activeCleanup=null;const $=s=>document.querySelector(s);const grid=$('#grid'),work=$('#work');
-function readArray(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}const categories=[['organiza','📋','Organización','Notas, tareas y calendario'],['calcula','🧮','Calculadoras','Operaciones y conversiones'],['dinero','💳','Finanzas y negocios','Herramientas esenciales para la actividad comercial'],['util','🧰','Utilidades','Herramientas prácticas'],['online','🌐','Internet','Servicios y datos actualizados'],['favorites','♥','Favoritos','Tus herramientas más utilizadas']];
-function favoriteIds(){return readArray('afyFavorites').filter(x=>typeof x==='string')}function toggleFavorite(id){let a=favoriteIds();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem('afyFavorites',JSON.stringify(a));render()}function makeTile(t,small=false){let b=document.createElement('button');b.className='tile'+(small?' quick-tile':'');let fav=favoriteIds().includes(t[0]);b.innerHTML='<span class="ico">'+t[1]+'</span><span class="fav-toggle '+(fav?'is-fav':'')+'" role="button" tabindex="0">'+(fav?'♥':'♡')+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small>';b.onclick=e=>{if(e.target.closest('.fav-toggle'))return;openTool(t[0])};let h=b.querySelector('.fav-toggle');h.onclick=e=>{e.stopPropagation();toggleFavorite(t[0])};h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggleFavorite(t[0])}};return b}
+function readArray(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}const categories=[['organiza','📋','Organización','Notas, tareas y calendario'],['calcula','🧮','Calculadoras','Operaciones y conversiones'],['dinero','💳','Finanzas y negocios','Herramientas esenciales para la actividad comercial'],['util','🧰','Utilidades','Herramientas prácticas'],['online','🌐','Internet','Servicios y datos actualizados']];
+function makeTile(t,small=false){let b=document.createElement('button');b.className='tile'+(small?' quick-tile':'');b.innerHTML='<span class="ico">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small>';b.onclick=()=>openTool(t[0]);return b}
 function render(){let q=$('#search').value.trim().toLowerCase();grid.innerHTML='';let visible=tools.filter(t=>!q||t.slice(1,4).join(' ').toLowerCase().includes(q));visible.forEach(t=>grid.append(makeTile(t)));$('#heading').textContent=q?'Resultados de búsqueda':'Todas las herramientas';$('#toolCount').textContent=visible.length+' herramientas';if(!visible.length)grid.innerHTML='<p class="muted">No se encontraron herramientas.</p>'}
 $('#search').oninput=render;
 const input=(id,label,type='text',placeholder='')=>'<label>'+label+'</label><input class="field" id="'+id+'" type="'+type+'" '+(type==='date'&&placeholder.length===10&&placeholder[4]==='-'?'value="'+placeholder+'"':'placeholder="'+placeholder+'"')+'>';
