@@ -598,6 +598,41 @@ body{background:radial-gradient(ellipse at 75% -10%,#173b25 0,transparent 38%),v
 }
 @media(max-width:360px){.quick-grid,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-grid{grid-template-columns:1fr}}
 @media(min-width:900px){.quick-grid,.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* AFY visual refresh: tarjetas limpias y lectura por bloques */
+.grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:142px;padding:16px;border-radius:18px;background:linear-gradient(150deg,#17231a 0%,#0d140f 82%);border:1px solid #2d4934;box-shadow:0 7px 18px #0003;text-align:left;overflow:hidden}
+.tile:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#75e695,#267343);opacity:.75}
+.tile:hover{transform:translateY(-3px);border-color:#63a875;box-shadow:0 12px 24px #0005}
+.tile .ico{display:grid;place-items:center;width:42px;height:42px;margin-bottom:5px;border:1px solid #34583e;border-radius:13px;background:linear-gradient(145deg,#203d29,#132319);font-size:22px}
+.tile b{margin:0;font-size:13px;line-height:1.3}
+.tile small{font-size:10.5px;line-height:1.4;color:#9eafa2}
+.tile .fav-toggle{position:absolute;top:13px;right:13px;display:grid;place-items:center;width:27px;height:27px;border:1px solid #314a37;border-radius:9px;background:#0b130e;color:#a5b4a8;font-size:15px}
+.tile .fav-toggle.is-fav{color:#83e69b;border-color:#477e53;background:#183021}
+.imc-guide-panel{padding:16px}
+.imc-section-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.imc-section-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:12px;background:#1d3b27;border:1px solid #3b6946;color:#9df2b0;font-size:20px}
+.imc-section-head h4{margin:0 0 3px!important;font-size:14px}
+.imc-section-head p{margin:0;color:#9eafa2;font-size:11px;line-height:1.45}
+.imc-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.imc-info-card{min-width:0;padding:12px;border:1px solid #304b37;border-radius:14px;background:linear-gradient(145deg,#142219,#0c130e)}
+.imc-age{display:inline-block;padding:4px 7px;border-radius:7px;background:#1d3a26;color:#9af0ad;font-size:9px;font-weight:850;letter-spacing:.4px}
+.imc-info-card b{display:block;margin:8px 0 4px;color:#e8f6eb;font-size:12px}
+.imc-info-card p,.imc-disclaimer p{margin:0;color:#aab9ae;font-size:10.5px;line-height:1.5}
+.imc-disclaimer{margin-top:10px;padding:12px 13px;border:1px solid #5b5030;border-radius:13px;background:linear-gradient(120deg,#282316,#17150f)}
+.imc-disclaimer b{display:block;margin-bottom:4px;color:#f0d58b;font-size:11px}
+.imc-sources{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px;padding-top:11px;border-top:1px solid #2a3d2e}
+.imc-sources span{width:100%;color:#8fa596;font-size:9px;font-weight:850;letter-spacing:1px}
+.imc-sources a{display:inline-flex;padding:7px 9px;border:1px solid #34583e;border-radius:9px;background:#102016;color:#a7efb6;font-size:10px;text-decoration:none}
+.imc-tip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.imc-tip-card{display:flex;align-items:flex-start;gap:8px;padding:10px;border:1px solid #2b4432;border-radius:12px;background:#0e1711}
+.imc-tip-card>span{color:#8fe9a4;font-size:16px}
+.imc-tip-card p{margin:0;color:#aab9ae;font-size:10px;line-height:1.45}
+.imc-measure-card{padding:10px 12px;border:1px solid #38583f;border-radius:12px;background:linear-gradient(110deg,#16291c,#101812)}
+.imc-measure-card>span{color:#8fe9a4;font-size:9px;font-weight:850;letter-spacing:1.1px}
+.imc-measure-card p{margin:4px 0 0;color:#b9c9bd;font-size:10.5px;line-height:1.45}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{min-height:133px;padding:12px}.imc-info-grid{gap:7px}.imc-info-card{padding:10px}.imc-tip-grid{gap:7px}}
+
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -667,21 +702,25 @@ if(id==='imcguide'){
   <div style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,.65fr);gap:10px"><div><label for="imcWeight">Peso</label><input class="field" id="imcWeight" type="number" min="0.5" max="1102.3" step="0.1" placeholder="Introduce tu peso"></div><div><label for="imcWeightUnit">Unidad</label><select class="field" id="imcWeightUnit"><option value="kg">Kilogramos (kg)</option><option value="lb">Libras (lb)</option></select></div></div>
   <div><label for="imcMeasure">Cómo se midió</label><select class="field" id="imcMeasure"><option value="lying">Acostado/a (longitud)</option><option value="standing">De pie (estatura)</option></select></div>
  </div>
- <p class="biz-note">Las tablas OMS infantiles se diferencian por sexo; en adultos, el sexo no interviene en la fórmula del IMC.</p>
- <p class="biz-note">En menores de 5 años, la edad se convierte a días usando 30,4375 días por mes cuando se introducen años y meses. Una edad y medición bien registradas mejoran la precisión.</p>
- <p class="biz-note" id="imcMeasureInfo">Menores de 2 años: se recomienda medir la longitud acostado/a. Si se midió de pie, la referencia requiere una conversión de 0,7 cm.</p>
+ <div class="imc-tip-grid">
+  <div class="imc-tip-card"><span>ⓘ</span><p>Las tablas OMS infantiles se diferencian por sexo. En adultos, el sexo no interviene en la fórmula.</p></div>
+  <div class="imc-tip-card"><span>⌁</span><p>En menores de 5 años, la edad se calcula con años, meses y días para consultar la referencia correspondiente.</p></div>
+ </div>
+ <div class="imc-measure-card" id="imcMeasureCard"><span>MEDICIÓN</span><p id="imcMeasureInfo">Menores de 2 años: se recomienda medir la longitud acostado/a. Si se midió de pie, la referencia requiere una conversión de 0,7 cm.</p></div>
  <div class="actions"><button class="primary" id="imcCalculate">Calcular IMC</button><button class="secondary" id="imcClear">Limpiar</button></div>
  <p class="biz-note" id="imcDataStatus" aria-live="polite">Las tablas oficiales OMS se cargarán para realizar el cálculo por edad.</p>
  <div id="imcResult" aria-live="polite"></div>
  </div>
- <div class="biz-panel">
-  <h4>Cómo funciona según la edad</h4>
-  <p><b>0 a menos de 5 años:</b> referencia OMS 2006, con edad exacta en días cuando se proporciona y medición de longitud/estatura adecuada.</p>
-  <p><b>5 a 19 años:</b> referencia OMS 2007 de IMC para la edad y sexo. Se muestran el valor, la puntuación Z y el percentil; no se aplican categorías de adultos.</p>
-  <p><b>Desde los 19 años y 1 mes:</b> se aplican las referencias generales de adultos. La OMS indica que los puntos de corte del IMC por edad convergen con los de adultos al cumplir 19 años.</p>
-  <p><b>20 años o más:</b> se muestran las categorías generales de IMC para adultos. En mayores de 60 años, el IMC debe interpretarse con especial contexto y no como único indicador.</p>
-  <p class="biz-note">El IMC no mide directamente la grasa ni la masa muscular y no diagnostica por sí solo. En bebés, niños y adolescentes, la interpretación debe revisarse con un profesional de salud. No utilices este resultado para establecer dietas ni objetivos de peso.</p>
-  <p class="biz-note">Referencias: <a href="https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age" target="_blank" rel="noopener">OMS 0–5 años</a> · <a href="https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age" target="_blank" rel="noopener">OMS 5–19 años</a>.</p>
+ <div class="biz-panel imc-guide-panel">
+  <div class="imc-section-head"><span class="imc-section-icon">ⓘ</span><div><h4>Guía de referencia por edades</h4><p>La herramienta selecciona el método correspondiente a cada etapa.</p></div></div>
+  <div class="imc-info-grid">
+   <article class="imc-info-card"><span class="imc-age">0–4 años</span><b>Primera infancia</b><p>Estándares OMS 2006. Se considera la edad exacta y la medición de longitud o estatura.</p></article>
+   <article class="imc-info-card"><span class="imc-age">5–19 años</span><b>Niños y adolescentes</b><p>Referencia OMS 2007 de IMC para la edad y el sexo. Incluye puntuación Z y percentil.</p></article>
+   <article class="imc-info-card"><span class="imc-age">19 años y 1 mes</span><b>Transición a adultos</b><p>Se utilizan las referencias generales de adultos, tras la convergencia de los puntos de corte por edad.</p></article>
+   <article class="imc-info-card"><span class="imc-age">20 años o más</span><b>Referencia adulta</b><p>Se muestran las categorías generales. En mayores de 60 años se necesita contexto adicional.</p></article>
+  </div>
+  <div class="imc-disclaimer"><b>Importante</b><p>El IMC no mide directamente la grasa ni la masa muscular y no diagnostica por sí solo. En menores, la interpretación debe revisarse con un profesional de salud. No utilices el resultado para establecer dietas ni objetivos de peso.</p></div>
+  <div class="imc-sources"><span>FUENTES OFICIALES</span><a href="https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age" target="_blank" rel="noopener">OMS · 0–5 años ↗</a><a href="https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age" target="_blank" rel="noopener">OMS · 5–19 años ↗</a></div>
  </div>`);
  let refs05=null,refs519=null,loadingRefs=null;
  const parseRefs=(raw,withMode)=>{const lines=raw.trim().split(/\r?\n/),head=lines.shift().split('\t').map(x=>x.toLowerCase()),ix={};head.forEach((x,i)=>ix[x]=i);const map=new Map();for(const line of lines){if(!line.trim())continue;const v=line.split('\t'),sex=Number(v[ix.sex]),age=Number(v[ix.age]);map.set(sex+':'+age,{L:Number(v[ix.l]),M:Number(v[ix.m]),S:Number(v[ix.s]),mode:withMode?v[ix.loh]:null})}return map};
