@@ -636,6 +636,13 @@ body{background:radial-gradient(ellipse at 75% -10%,#173b25 0,transparent 38%),v
 /* Inicio continuo: todas las herramientas en una sola página desplazable. */
 .dashboard,#toolsView,#grid{height:auto;max-height:none;overflow:visible}
 #grid{grid-auto-flow:row;align-content:start}
+
+/* Vista única: las 23 herramientas permanecen en el documento y se recorren con desplazamiento vertical. */
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+main.shell{height:auto;min-height:100vh;overflow:visible}
+.dashboard,#toolsView,#grid{height:auto;max-height:none;overflow:visible}
+#toolsView{display:block}
+#grid{display:grid;grid-auto-flow:row;align-content:start}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
