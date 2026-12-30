@@ -856,7 +856,7 @@ quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media(max-width:520px){.afy-chat{height:74vh;min-height:0;max-height:74vh;border-radius:17px}.afy-chat-top{padding:12px}.afy-chat-body{padding:21px 12px}.afy-chat-suggestions{gap:8px}.afy-chat-suggestion{padding:11px 9px;grid-template-columns:23px 1fr}.afy-chat-suggestion b{font-size:11px}.afy-chat-suggestion small{font-size:9px}.afy-chat-foot{font-size:8px}.afy-chat-new{padding:9px 10px}}
 
 /* Rediseño del contador de dinero: presentación clara blanco/morado, sin tocar cálculos. */
-.tool-content:has(.cash-layout) .tool-overview{background:#fff;color:#17131b;border:1px solid #e8e2ec;border-radius:14px;box-shadow:0 3px 12px #00000012}
+.tool-content:has(.cash-layout){display:flex;flex-direction:column}.cash-layout{display:contents}.tool-content:has(.cash-layout) .cash-top{order:1}.tool-content:has(.cash-layout) .tool-overview{order:2;background:#fff;color:#17131b;border:1px solid #e8e2ec;border-radius:14px;box-shadow:0 3px 12px #00000012}.tool-content:has(.cash-layout) .cash-instructions{order:3}.tool-content:has(.cash-layout) .cash-add-panel{order:4}.tool-content:has(.cash-layout) .cash-grid{order:5}.tool-content:has(.cash-layout) .cash-bottom{order:6}.tool-content:has(.cash-layout) .cash-share-actions{order:7}
 .tool-content:has(.cash-layout) .tool-overview p{color:#403947}
 .tool-content:has(.cash-layout) .tool-overview-kicker{color:#7b1fa2}
 .cash-layout{color:#17131b}
