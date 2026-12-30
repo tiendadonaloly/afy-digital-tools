@@ -854,6 +854,38 @@ quick-grid,.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 
 .afy-chat-assistant{display:flex;gap:9px;margin:18px 0}.afy-chat-assistant-mark{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#183b23;border:1px solid #3f7950;color:#a6ffb7}.afy-chat-assistant-content{max-width:90%;min-width:0}.afy-chat-assistant-label{display:block;color:#a2c9aa;font-size:9px;font-weight:850;letter-spacing:1px;margin:1px 0 6px}.afy-chat-assistant p{margin:0;color:#e6f1e8;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.afy-chat-error{margin:12px 0;padding:11px 13px;border:1px solid #69552c;border-radius:11px;background:#241d10;color:#e9d6a6;font-size:11px;line-height:1.5}.afy-chat-composer button:disabled{opacity:.45;cursor:wait}.afy-chat-state.ready .afy-chat-state-dot{background:#67df83;box-shadow:0 0 9px #67df83}.afy-chat-state.loading .afy-chat-state-dot{background:#e6b75c;animation:afyTyping 1s infinite}@keyframes afyTyping{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
 @media(max-width:520px){.afy-chat{height:74vh;min-height:0;max-height:74vh;border-radius:17px}.afy-chat-top{padding:12px}.afy-chat-body{padding:21px 12px}.afy-chat-suggestions{gap:8px}.afy-chat-suggestion{padding:11px 9px;grid-template-columns:23px 1fr}.afy-chat-suggestion b{font-size:11px}.afy-chat-suggestion small{font-size:9px}.afy-chat-foot{font-size:8px}.afy-chat-new{padding:9px 10px}}
+
+/* Rediseño del contador de dinero: presentación clara blanco/morado, sin tocar cálculos. */
+.tool-content:has(.cash-layout) .tool-overview{background:#fff;color:#17131b;border:1px solid #e8e2ec;border-radius:14px;box-shadow:0 3px 12px #00000012}
+.tool-content:has(.cash-layout) .tool-overview p{color:#403947}
+.tool-content:has(.cash-layout) .tool-overview-kicker{color:#7b1fa2}
+.cash-layout{color:#17131b}
+.cash-total.cash-top{display:flex;flex-direction:row;align-items:center;gap:16px;background:#fff;border:1px solid #e8e2ec;border-radius:15px;padding:18px;margin:0 0 14px;box-shadow:0 3px 12px #00000012}
+.cash-total.cash-top:before{content:'＄';display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:50%;background:#7b1fa2;color:#fff;font-size:30px;font-weight:800}
+.cash-total.cash-top span{display:block;color:#7b1fa2;font-size:12px;font-weight:800;letter-spacing:.6px}
+.cash-total.cash-top strong{display:block;color:#111;font-size:clamp(27px,7vw,36px)}
+.cash-instructions{display:flex;align-items:center;gap:12px;background:#f7f3f9;border:1px solid #e8e2ec;border-radius:13px;padding:13px;margin:0 0 14px;color:#201b24}
+.cash-instructions p{margin:0;color:#201b24;font-size:13px;line-height:1.45}
+.cash-instructions b{display:block;color:#7b1fa2;font-size:12px;margin-top:5px}
+.cash-add-panel{background:#fff;border:1px solid #e8e2ec;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 3px 12px #00000010}
+.cash-add-panel label{color:#7b1fa2;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.cash-add-panel .field{background:#fff;color:#17131b;border:1px solid #cfc8d3;border-radius:10px}
+.cash-add-panel #cashAddBtn{width:100%;background:#7b1fa2;color:#fff;border:0;border-radius:9px;margin-top:8px}
+.cash-grid{display:grid;grid-template-columns:1fr;gap:0;background:#fff;border:1px solid #e8e2ec;border-radius:13px;padding:8px 13px;box-shadow:0 3px 12px #00000010}
+.cash-row{display:grid;grid-template-columns:minmax(72px,1fr) 32px minmax(64px,1fr) 20px minmax(78px,1fr) 30px;align-items:center;gap:6px;background:#fff;border:0;border-bottom:1px solid #eee9f0;border-radius:0;padding:10px 0;color:#17131b}
+.cash-row:last-child{border-bottom:0}
+.cash-row label{color:#7b1fa2!important;font-size:14px!important;font-weight:800!important;margin:0!important;white-space:nowrap}
+.cash-row .cash-times,.cash-row .cash-equals{color:#7b1fa2;font-weight:800;text-align:center}
+.cash-row .field{background:#fff;color:#17131b;border:0;border-bottom:2px solid #8e24aa;border-radius:0;text-align:center;font-size:16px;font-weight:700;padding:7px 3px;margin:0;min-width:0}
+.cash-row .cash-subtotal{color:#7b1fa2;font-size:14px;font-weight:750;text-align:right;white-space:nowrap}
+.cash-row .cash-remove{background:#fff;color:#7b1fa2;border:1px solid #e3d6e9;padding:5px 4px!important;font-size:15px!important;line-height:1;border-radius:8px}
+.cash-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e8e2ec;border-radius:13px;padding:14px;margin-top:12px}
+.cash-bottom span{display:block;color:#777;font-size:11px;font-weight:800}
+.cash-bottom strong{display:block;color:#111;font-size:25px}
+.cash-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cash-share-actions button{background:#7b1fa2;color:#fff;border:0;border-radius:9px;padding:12px 8px;font-size:12px;font-weight:750}
+.cash-clear{background:#fff!important;color:#7b1fa2!important;border:1px solid #d9c8e1!important}
+@media(max-width:380px){.cash-row{grid-template-columns:minmax(58px,1fr) 16px minmax(48px,.8fr) 14px minmax(62px,1fr) 25px;gap:3px}.cash-row label{font-size:12px!important}.cash-row .cash-subtotal{font-size:12px}.cash-row .field{font-size:14px}.cash-share-actions{grid-template-columns:1fr}}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><div class="brand-logo" aria-label="Logotipo AFY Soluciones Digitales">
 <svg viewBox="0 0 360 150" role="img" aria-label="AFY Soluciones Digitales" xmlns="http://www.w3.org/2000/svg">
 <path fill="#22c55e" d="M12 91 61 8h20l50 83h-25L71 32 37 91z"/>
@@ -1112,21 +1144,28 @@ if(id==='units'){
  fillUnits();return
 }
 if(id==='color'){panel(title,'<input class="field" type="color" id="pick" value="#80ef9a"><div class="result" id="result">#80EF9A</div><button class="secondary" id="copy">Copiar HEX</button>');$('#pick').oninput=()=>out($('#pick').value.toUpperCase());$('#copy').onclick=()=>navigator.clipboard?.writeText($('#result').textContent);return}
+
 if(id==='cashcount'){
  const allDenoms=[1,5,10,20,50,100,200,500,1000,2000,5000,10000,20000];
  let denoms;
  try{const saved=JSON.parse(localStorage.getItem('afyCashDenoms')||'null');denoms=Array.isArray(saved)?saved.filter(v=>allDenoms.includes(v)):[10,20,50,100,200,500,1000,2000,5000,10000,20000]}catch{denoms=[10,20,50,100,200,500,1000,2000,5000,10000,20000]}
  if(!denoms.length)denoms=[10,20,50,100,200,500,1000,2000,5000,10000,20000];
+ denoms.sort((a,b)=>b-a);
  const fmt=n=>new Intl.NumberFormat('es-CU',{maximumFractionDigits:2}).format(n);
  const save=()=>localStorage.setItem('afyCashDenoms',JSON.stringify(denoms));
- panel(title,'<div class="result cash-total" style="margin-bottom:14px"><span>TOTAL GENERAL</span><strong id="cashTotal">0 CUP</strong></div><p class="muted">Introduce la cantidad de billetes. Puedes añadir o quitar denominaciones según el conteo del día.</p><div class="actions" style="align-items:end;flex-wrap:wrap"><label style="flex:1;min-width:150px">Añadir denominación<select class="field" id="cashAdd"><option value="">Seleccionar billete</option>'+allDenoms.map(v=>'<option value="'+v+'">'+fmt(v)+' CUP</option>').join('')+'</select></label><button id="cashAddBtn">＋ Añadir</button></div><div class="cash-grid" id="cashRows"></div><div class="actions"><button class="secondary" id="cashClear">Limpiar conteo</button></div>');
- const renderRows=()=>{const previous={};denoms.forEach(v=>{const el=$('#cash'+v);if(el)previous[v]=el.value});$('#cashRows').innerHTML=denoms.map(v=>'<div class="cash-row"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><label for="cash'+v+'">Billetes de '+fmt(v)+' CUP</label><button type="button" class="secondary cash-remove" data-remove="'+v+'" style="padding:6px 10px">Quitar</button></div><input class="field cash-input" id="cash'+v+'" type="number" min="0" step="1" value="'+(previous[v]??'0')+'" inputmode="numeric" data-value="'+v+'"><small id="sub'+v+'">Subtotal: 0 CUP</small></div>').join('')||'<p class="muted">No hay denominaciones activas. Añade una para comenzar.</p>';update()};
- const update=()=>{let total=0;denoms.forEach(v=>{const el=$('#cash'+v);if(!el)return;let q=Math.max(0,Math.floor(Number(el.value)||0)),sub=q*v;total+=sub;$('#sub'+v).textContent='Subtotal: '+fmt(sub)+' CUP'});$('#cashTotal').textContent=fmt(total)+' CUP'};
+ panel(title,'<div class="cash-layout"><div class="result cash-total cash-top"><div><span>TOTAL GENERAL</span><strong id="cashTotal">0 CUP</strong></div></div><div class="cash-instructions"><span style="font-size:24px;color:#7b1fa2">ⓘ</span><p>Introduce la cantidad de billetes. Puedes añadir o quitar denominaciones según el conteo del día.<b>HERRAMIENTA AFY</b>Cuenta billetes cubanos y calcula el total.</p></div><div class="cash-add-panel"><label for="cashAdd">Añadir denominación</label><select class="field" id="cashAdd"><option value="">Seleccionar billete</option>'+allDenoms.slice().sort((a,b)=>b-a).map(v=>'<option value="'+v+'">'+fmt(v)+' CUP</option>').join('')+'</select><button id="cashAddBtn">＋ Añadir</button></div><div class="cash-grid" id="cashRows"></div><div class="cash-bottom"><div><span>TOTAL GENERAL</span><strong id="cashBottomTotal">0 CUP</strong></div><button type="button" class="secondary cash-clear" id="cashClear">Limpiar conteo</button></div><div class="cash-share-actions"><button type="button" id="cashSharePerson">♙ Compartir en persona</button><button type="button" id="cashShare">♧ Compartir</button></div></div>');
+ const summary=()=>{const lines=denoms.map(v=>{const el=$('#cash'+v);const q=el?Math.max(0,Math.floor(Number(el.value)||0)):0;return q?v+' CUP × '+q+' = '+fmt(q*v)+' CUP':null}).filter(Boolean);const total=denoms.reduce((sum,v)=>{const el=$('#cash'+v);return sum+(el?Math.max(0,Math.floor(Number(el.value)||0))*v:0)},0);return 'Conteo de efectivo AFY DIGITAL TOOLS\n'+(lines.length?lines.join('\n'):'Sin billetes registrados')+'\nTOTAL GENERAL: '+fmt(total)+' CUP'};
+ const share=async(person)=>{const text=summary();if(navigator.share){try{await navigator.share({title:'Conteo de dinero - AFY DIGITAL TOOLS',text:text});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(text);alert('Resumen copiado. Ya puedes compartirlo.')}catch{alert(text)}};
+ const renderRows=()=>{const previous={};denoms.forEach(v=>{const el=$('#cash'+v);if(el)previous[v]=el.value});$('#cashRows').innerHTML=denoms.map(v=>'<div class="cash-row"><label for="cash'+v+'">'+fmt(v)+' CUP</label><span class="cash-times">×</span><input class="field cash-input" id="cash'+v+'" type="number" min="0" step="1" value="'+(previous[v]??'0')+'" inputmode="numeric" data-value="'+v+'" aria-label="Cantidad de billetes de '+fmt(v)+' CUP"><span class="cash-equals">=</span><strong class="cash-subtotal" id="sub'+v+'">0.00</strong><button type="button" class="cash-remove" data-remove="'+v+'" aria-label="Quitar denominación de '+fmt(v)+' CUP">×</button></div>').join('')||'<p class="muted">No hay denominaciones activas. Añade una para comenzar.</p>';update()};
+ const update=()=>{let total=0;denoms.forEach(v=>{const el=$('#cash'+v);if(!el)return;let q=Math.max(0,Math.floor(Number(el.value)||0)),sub=q*v;total+=sub;$('#sub'+v).textContent=fmt(sub)});$('#cashTotal').textContent=fmt(total)+' CUP';$('#cashBottomTotal').textContent=fmt(total)+' CUP'};
  $('#cashRows').addEventListener('input',update);
  $('#cashRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const v=Number(b.dataset.remove),previous={};denoms.forEach(x=>{const el=$('#cash'+x);if(el)previous[x]=el.value});denoms=denoms.filter(x=>x!==v);save();renderRows();denoms.forEach(x=>{const el=$('#cash'+x);if(el&&previous[x]!==undefined)el.value=previous[x]});update()});
- $('#cashAddBtn').onclick=()=>{const v=Number($('#cashAdd').value);if(!allDenoms.includes(v)||denoms.includes(v))return;const previous={};denoms.forEach(x=>{const el=$('#cash'+x);if(el)previous[x]=el.value});denoms.push(v);denoms.sort((a,b)=>a-b);save();renderRows();denoms.forEach(x=>{const el=$('#cash'+x);if(el&&previous[x]!==undefined)el.value=previous[x]});update();$('#cashAdd').value=''};
+ $('#cashAddBtn').onclick=()=>{const v=Number($('#cashAdd').value);if(!allDenoms.includes(v)||denoms.includes(v))return;const previous={};denoms.forEach(x=>{const el=$('#cash'+x);if(el)previous[x]=el.value});denoms.push(v);denoms.sort((a,b)=>b-a);save();renderRows();denoms.forEach(x=>{const el=$('#cash'+x);if(el&&previous[x]!==undefined)el.value=previous[x]});update();$('#cashAdd').value=''};
  $('#cashClear').onclick=()=>{denoms.forEach(v=>{const el=$('#cash'+v);if(el)el.value=0});update()};
+ $('#cashSharePerson').onclick=()=>share(true);
+ $('#cashShare').onclick=()=>share(false);
  renderRows();return
+}
 }
 if(id==='inventory'){
  panel(title,'<p class="muted">Control de productos, compras, ventas, existencias y ganancias estimadas. Todo queda guardado en este dispositivo.</p><div class="biz-summary" id="invSummary"></div><h4>Registrar producto</h4>'+input('invName','Nombre del producto','text','Ej.: Arroz')+input('invCode','Código o referencia (opcional)','text','Ej.: ARR-001')+input('invCategory','Categoría','text','Ej.: Alimentos')+'<div class="biz-fields">'+input('invCost','Costo por unidad (CUP)','number','0')+input('invPrice','Precio de venta por unidad (CUP)','number','0')+input('invQty','Existencias iniciales','number','0')+input('invMin','Avisar cuando queden','number','5')+'</div><div class="actions"><button class="primary" id="invAdd">Guardar producto</button></div><div class="divider-line"></div><h4>Productos del negocio</h4><input class="field" id="invSearch" placeholder="Buscar por nombre, código o categoría"><div class="actions"><button class="secondary" id="invAll">Todos</button><button class="secondary" id="invLow">Existencias bajas</button><button class="secondary" id="invExport">Exportar CSV</button></div><div id="invList"></div><div class="divider-line"></div><h4>Últimos movimientos</h4><div id="invMoves"></div>');
