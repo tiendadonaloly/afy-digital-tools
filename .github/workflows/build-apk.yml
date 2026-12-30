@@ -2,6 +2,7 @@ name: Build AFY DIGITAL TOOLS APK
 # Rebuild requested for the current AFY DIGITAL TOOLS web release, including QR scanner.
 # Rebuild requested for the cash counter visual redesign.
 # Rebuild requested after JavaScript syntax correction and PWA cache bump.
+# Rebuild requested for compact green cash counter and separate clear/delete controls.
 
 on:
   workflow_dispatch:
